@@ -4,10 +4,14 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-    <md-content class="md-scrollbar">
+    <div class="md-layout md-gutter md-content">
       <div v-for="prop in theprop" :key="prop.id">
         <md-card>
-          <div v-bind:id="'c' + prop.id" data-bs-ride="carousel">
+          <div
+            v-bind:id="'c' + prop.id"
+            data-bs-ride="carousel"
+            style="margin: 5"
+          >
             <b-carousel :id="'carousel-' + prop.id" :interval="3000">
               <b-carousel-slide
                 v-for="(image, index) in prop.images"
@@ -88,7 +92,10 @@
           </md-card-expand>
         </md-card>
       </div>
-    </md-content>
+    </div>
+    <!-- <md-content class="">
+
+    </md-content> -->
   </div>
 </template>
 
@@ -141,21 +148,18 @@ export default {
   align-items: flex-start;
 }
 .md-content {
-  max-width: 700px;
-  max-height: 400px;
+  max-width: auto;
+  max-height: 90vh;
   overflow: auto;
   display: flex;
-  flex-wrap: wrap;
-  background-color: #f6f6f6;
+  justify-content: center;
 }
 .md-card {
-  width: 320px;
+  width: 300px;
+  height: 400px;
   margin: 4px;
   display: inline-block;
   vertical-align: top;
-}
-
-.md-dialog >>> .md-dialog-container {
-  max-width: 68px;
+  border-radius: 5%;
 }
 </style>
