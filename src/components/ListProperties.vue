@@ -13,7 +13,7 @@
             style="margin: 5"
             v-viewer
           >
-            <b-carousel :id="'carousel-' + prop.id" :interval="3000" controls>
+            <b-carousel :id="'carousel-' + prop.id" :interval="0" controls>
               <b-carousel-slide
                 v-for="(image, index) in prop.images"
                 :key="index"
@@ -94,17 +94,26 @@
         </md-card>
       </div>
     </div>
+    <br>
     <div class="text-center">
+      <div class="">
       <a href="https://testadmin.mibien.mx/iniciar-sesion">
-        <md-button class="md-dense md-primary" style="color: rgb(255, 165, 0)"
-          >Iniciar sesión</md-button
+        <button
+          type="button"
+          class="btn btn-outline-warning me-md-4"
+          disabled
+          style="color: rgb(255, 165, 0)"
         >
+          Iniciar sesión
+        </button>
       </a>
+
       <a href="https://testadmin.mibien.mx/registrarme">
-        <md-button class="md-dense md-primary" style="color: rgb(255, 165, 0)"
-          >Crear Cuenta</md-button
-        >
+        <button type="button" class="btn btn-warning" style="color: white">
+          Crear Cuenta
+        </button>
       </a>
+    </div>
     </div>
   </div>
 </template>
@@ -156,5 +165,13 @@ export default {
   display: inline-block;
   vertical-align: top;
   border-radius: 10%;
+}
+
+.btn {
+  border: none;
+  color: black;
+  padding: 14px 28px;
+  cursor: pointer;
+  border-radius: 5px;
 }
 </style>

@@ -11,15 +11,17 @@
 
       <md-tabs md-dynamic-height class="custom-tab">
         <md-tab md-label="Galería">
-          <div v-bind:id="'c' + property.id" data-bs-ride="carousel">
+          <div v-bind:id="'c' + property.id">
             <div v-viewer>
+              <div class="image-container">
               <img
                 class="img-fluid img-cover"
                 v-for="(image, index) in property.images"
                 :key="index"
                 :src="image.url"
-                style="width: 200px; height: 200px"
+                style="width: 200px; height: 200px;"
               />
+            </div>
             </div>
           </div>
         </md-tab>
@@ -123,6 +125,10 @@
               :src="streetViewUrl"
               style="width: 100%; height: 350px"
             ></iframe>
+            <!-- <iframe
+              src="https://www.google.com/maps/embed/v1/streetview?key=AIzaSyD7HfdUOFBcaGFd3hfS-MQr4X5Qi8hTGCo&location=19.12690982500213,-100.27857323750001"
+              style="width: 100%; height: 350px"
+            ></iframe> -->
           </div>
         </md-tab>
       </md-tabs>
@@ -177,10 +183,13 @@ export default {
         const lat = parseFloat(matches[2]);
         const lng = parseFloat(matches[1]);
 
+        console.log(lat, lng);
+
         const apiKey = "AIzaSyD7HfdUOFBcaGFd3hfS-MQr4X5Qi8hTGCo";
         const streetViewBaseUrl =
           "https://www.google.com/maps/embed/v1/streetview";
         const streetViewUrl = `${streetViewBaseUrl}?key=${apiKey}&location=${lat},${lng}`;
+        console.log(streetViewUrl);
         return streetViewUrl;
       } else {
         return "https://www.google.com/maps/embed/v1/streetview?key=AIzaSyD7HfdUOFBcaGFd3hfS-MQr4X5Qi8hTGCo&location=19.276073,-99.660444";

@@ -81,13 +81,13 @@ export default {
         zoom: 12,
       });
       const iconUser =
-        "https://seekicon.com/free-icon-download/location-user_1.svg";
+        "https://cdn.iconscout.com/icon/premium/png-512-thumb/user-location-1890435-1600861.png?f=webp&w=256";
       this.marker = new google.maps.Marker({
         position: argCoords || this.argCoords,
         map: this.map,
         icon: {
           url: iconUser,
-          scaledSize: new google.maps.Size(35, 35),
+          scaledSize: new google.maps.Size(40, 40),
         },
         title: "Mi Ubicación Actual",
       });

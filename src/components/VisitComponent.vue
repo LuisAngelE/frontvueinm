@@ -1,5 +1,9 @@
 <template>
   <div>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
+    />
     <md-button
       class="md-primary"
       style="color: #ffb020"
@@ -39,20 +43,21 @@
 
           <div class="d-flex justify-content-center">
             <md-button type="submit" class="md-primary" style="color: #ffb020"
-              >Contactar</md-button
-            >
+              >Contactar <br /><i class="fa fa-phone" aria-hidden="true"></i
+            ></md-button>
+
             <md-button
               class="md-primary"
               style="color: #06cf9c"
               @click="clickBtn()"
-              >Whatsapp</md-button
-            >
+              >Whatsapp <br /><i class="fa fa-whatsapp" aria-hidden="true"></i>
+            </md-button>
             <md-button
               class="md-primary"
               style="color: #ff0000"
               @click="showDialog = false"
-              >Cancelar</md-button
-            >
+              >Cancelar <br /><i class="fa fa-times" aria-hidden="true"></i>
+            </md-button>
           </div>
         </md-tab>
       </form>
