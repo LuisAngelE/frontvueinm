@@ -5,41 +5,15 @@
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
 
-    <div class="md-layout md-gutter" style="background-color: #f6f6f6">
+    <div class="md-layout md-gutter" style="color: #f6f6f6">
       <div class="md-layout-item lg-layout-item">
-        <MapComponent />
+        <MapComponent :info="infoprops" />
         <div class="md-layout md-gutter">
-          <div
-            class="md-layout-item"
-            style="margin-left: 20px; max-width: auto"
-          >
+          <div class="md-layout-item" style="margin-left: 15px">
             <md-field>
-              <label>Categorias:</label>
-              <md-select v-model="selected_category" multiple>
-                <b style="margin-left: 40px">Tipo:</b>
-                <hr />
-                <md-option
-                  v-for="category in categories"
-                  :value="category.name"
-                  :key="category.name"
-                >
-                  <span>
-                    <i class="fa fa-home" aria-hidden="true">
-                      {{ category.name }}
-                    </i>
-                  </span>
-                </md-option>
-              </md-select>
-            </md-field>
-          </div>
-          <div
-            class="md-layout-item"
-            style="margin-left: 20px; max-width: auto"
-          >
-            <md-field>
-              <label>Servicios:</label>
+              <label>Tipo de operación:</label>
               <md-select v-model="selected_service" multiple>
-                <b style="margin-left: 40px">Tipo:</b>
+                <b style="margin-left: 30px">Tipo:</b>
                 <hr />
                 <md-option
                   v-for="service in services"
@@ -47,19 +21,33 @@
                   :key="service.name"
                 >
                   <span>
-                    <i class="fa fa-key" aria-hidden="true">
-                      {{ service.name }}
-                    </i>
+                    {{ service.name }}
                   </span>
                 </md-option>
               </md-select>
             </md-field>
           </div>
 
-          <div
-            class="md-layout-item"
-            style="margin-left: 20px; max-width: auto"
-          >
+          <div class="md-layout-item" style="margin-left: 15px">
+            <md-field>
+              <label>Categorias:</label>
+              <md-select v-model="selected_category" multiple>
+                <b style="margin-left: 30px">Tipo:</b>
+                <hr />
+                <md-option
+                  v-for="category in categories"
+                  :value="category.name"
+                  :key="category.name"
+                >
+                  <span>
+                    {{ category.name }}
+                  </span>
+                </md-option>
+              </md-select>
+            </md-field>
+          </div>
+
+          <div class="md-layout-item" style="margin-left: 15px">
             <md-field>
               <label>Nombre o Dirección.</label>
               <md-textarea
@@ -71,26 +59,22 @@
             </md-field>
           </div>
         </div>
-        <div id="map" style="height: 80vh; width: 80vh: "></div>
+        <div id="map" style="height: 70vh"></div>
       </div>
       <div class="md-layout-item lg-layout-item">
-        <div style="flex: 1; padding: 10px"></div>
-
-        <div style="flex: 1; margin-top: 10px">
-          <h2 class="results" v-if="searchResults.length === 0">
-            ¡ No se Encontraron Resultados !
-          </h2>
-          <h2 class="results" v-if="searchResults.length > 0">
-            Agregados Recientemente
-          </h2>
+        <br />
+        <h2 class="results" v-if="searchResults.length === 0">
+          ¡ No se Encontraron Resultados !
+        </h2>
+        <div class="spinner">
           <md-progress-spinner
             class="md-accent"
             :md-stroke="5"
             md-mode="indeterminate"
             v-if="loading"
           ></md-progress-spinner>
-          <ListProperties :theprop="searchResults" />
         </div>
+        <ListProperties :theprop="searchResults" />
       </div>
     </div>
   </div>
@@ -109,6 +93,7 @@ export default {
       selected_category: "",
       selected_service: "",
       searchTerm: "",
+      infoprops: [],
       searchResults: [],
       loading: true,
       services: null,
@@ -123,7 +108,7 @@ export default {
   },
   mounted() {
     axios
-      .get("http://127.0.0.1:8000/api/categories")
+      .get("https://api.mibien.mx/api/categories")
       .then((response) => {
         this.categories = response.data.data;
       })
@@ -133,17 +118,19 @@ export default {
       })
       .finally(() => (this.loading = false));
     axios
-      .get("http://127.0.0.1:8000/api/services")
+      .get("https://api.mibien.mx/api/services")
       .then((response) => {
         this.services = response.data.data;
       })
       .catch((error) => {
         console.log(error);
         this.errored = true;
-      });
+      })
+      .finally(() => (this.loading = false));
     axios
-      .get("http://127.0.0.1:8000/api/properties")
+      .get("https://api.mibien.mx/api/properties")
       .then((response) => {
+        this.infoprops = response.data.data;
         this.searchResults = response.data.data;
       })
       .catch((error) => {
@@ -161,7 +148,7 @@ export default {
       ) {
         this.loading = true;
         axios
-          .get("http://127.0.0.1:8000/api/properties", {
+          .get("https://api.mibien.mx/api/properties", {
             params: {
               categorias: this.selected_category ?? undefined,
               tipos: this.selected_service ?? undefined,
@@ -169,10 +156,8 @@ export default {
             },
           })
           .then((response) => {
+            this.infoprops = response.data.data;
             this.searchResults = response.data.data;
-            console.log(this.searchResults, "api");
-            console.log(this.selected_category, "category");
-            console.log(this.selected_service, "service");
           })
           .catch((error) => {
             console.error(error);
@@ -195,23 +180,7 @@ export default {
 </script>
 
 <!-- Estilos del Componente -->
-<style lang="scss" scoped>
-.md-content {
-  max-width: 650px;
-  max-height: 400px;
-  overflow: auto;
-}
-
-.card-expansion {
-  height: 480px;
-}
-.md-card {
-  width: 320px;
-  margin: 4px;
-  display: inline-block;
-  vertical-align: top;
-}
-
+<style>
 .results {
   font-size: 30px;
   color: rgb(255, 165, 0);
@@ -219,9 +188,8 @@ export default {
   text-align: center;
 }
 
-.md-progress-spinner {
+.spinner {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
 }
 </style>

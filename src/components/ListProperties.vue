@@ -4,15 +4,16 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-    <div class="md-layout md-gutter md-content">
+    <div class="md-layout md-content md-scrollbar">
       <div v-for="prop in theprop" :key="prop.id">
         <md-card>
           <div
             v-bind:id="'c' + prop.id"
             data-bs-ride="carousel"
             style="margin: 5"
+            v-viewer
           >
-            <b-carousel :id="'carousel-' + prop.id" :interval="3000">
+            <b-carousel :id="'carousel-' + prop.id" :interval="3000" controls>
               <b-carousel-slide
                 v-for="(image, index) in prop.images"
                 :key="index"
@@ -93,16 +94,24 @@
         </md-card>
       </div>
     </div>
-    <!-- <md-content class="">
-
-    </md-content> -->
+    <div class="text-center">
+      <a href="https://testadmin.mibien.mx/iniciar-sesion">
+        <md-button class="md-dense md-primary" style="color: rgb(255, 165, 0)"
+          >Iniciar sesión</md-button
+        >
+      </a>
+      <a href="https://testadmin.mibien.mx/registrarme">
+        <md-button class="md-dense md-primary" style="color: rgb(255, 165, 0)"
+          >Crear Cuenta</md-button
+        >
+      </a>
+    </div>
   </div>
 </template>
 
 <script>
 import DetailsComponent from "../components/DetailsComponent.vue";
 import VisitComponent from "../components/VisitComponent.vue";
-import axios from "axios";
 
 export default {
   name: "ListProperties",
@@ -128,38 +137,24 @@ export default {
     VisitComponent,
     DetailsComponent,
   },
-  mounted() {
-    axios
-      .get("http://127.0.0.1:8000/api/properties")
-      .then((response) => {
-        this.properties = response.data.data;
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  },
 };
 </script>
 
-<style lang="scss" scoped>
-.style {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-}
+<style>
 .md-content {
-  max-width: auto;
-  max-height: 90vh;
+  max-width: 100vh;
+  max-height: 85vh;
   overflow: auto;
   display: flex;
   justify-content: center;
 }
+
 .md-card {
   width: 300px;
   height: 400px;
   margin: 4px;
   display: inline-block;
   vertical-align: top;
-  border-radius: 5%;
+  border-radius: 10%;
 }
 </style>

@@ -139,7 +139,7 @@ export default {
         });
       }
       axios
-        .post("http://127.0.0.1:8000/api/property/book", {
+        .post("https://api.mibien.mx/api/property/book", {
           name: this.name,
           message: this.message,
           phone: this.phone,

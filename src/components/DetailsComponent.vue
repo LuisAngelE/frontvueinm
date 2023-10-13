@@ -5,37 +5,37 @@
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
     <md-dialog :md-active.sync="showDialog">
-      <md-dialog-title style="color: #ffb020;"> {{ property.name }}</md-dialog-title>
+      <md-dialog-title style="color: #ffb020">
+        {{ property.name }}</md-dialog-title
+      >
 
       <md-tabs md-dynamic-height class="custom-tab">
         <md-tab md-label="Galería">
-          <div v-bind:id="'c' + property.id" data-bs-ride="carousel"  >
-            <b-carousel
-              :id="'carousel-' + property.id"
-              :interval="3000"
-              controls
-              style="width: 50%; height: 350px; display: block; margin: 0 auto"
-            >
-              <b-carousel-slide
+          <div v-bind:id="'c' + property.id" data-bs-ride="carousel">
+            <div v-viewer>
+              <img
+                class="img-fluid img-cover"
                 v-for="(image, index) in property.images"
                 :key="index"
-                :img-src="image.url"
-                :caption="image.caption"
-              ></b-carousel-slide>
-            </b-carousel>
+                :src="image.url"
+                style="width: 200px; height: 200px"
+              />
+            </div>
           </div>
         </md-tab>
 
         <md-tab md-label="Ubicación">
-          <iframe
-            :srcdoc="property.address.iframe"
-            style="width: 60%; height: 350px; display: block; margin: 0 auto"
-          >
-          </iframe>
+          <div class="iframe-container">
+            <iframe
+              :srcdoc="property.address.iframe"
+              style="width: 100%; height: 350px"
+            >
+            </iframe>
+          </div>
         </md-tab>
 
         <md-tab md-label="Información">
-          <span class="md-title" style="color: #ffb020;">Dirección: <br /></span>
+          <span class="md-title" style="color: #ffb020">Dirección: <br /></span>
           <span class="md-subheading">
             <b>Calle:</b> {{ property.address.street_name }}
             <br />
@@ -45,13 +45,15 @@
             <br />
             <br />
           </span>
-          <span class="md-title" style="color: #ffb020;">Descripción: <br /></span>
+          <span class="md-title" style="color: #ffb020"
+            >Descripción: <br
+          /></span>
           <span class="md-subheading">
             {{ property.description }}
             <br />
             <br />
           </span>
-          <span class="md-title" style="color: #ffb020;">Precios: <br /></span>
+          <span class="md-title" style="color: #ffb020">Precios: <br /></span>
           <span class="md-subheading">
             <b>Tipo de operación:</b> {{ property.rules[0].name }}
             <br />
@@ -60,7 +62,9 @@
             <br />
             <br />
           </span>
-          <span class="md-title" style="color: #ffb020;">Amenidades: <br></span>
+          <span class="md-title" style="color: #ffb020"
+            >Amenidades: <br
+          /></span>
           <span class="md-subheading">
             <md-chip md-disabled>
               <i class="fa fa-home" aria-hidden="true"></i>
@@ -113,7 +117,7 @@
           </span>
         </md-tab>
 
-        <md-tab md-label="Streetview">
+        <md-tab md-label="Vista de Calle">
           <div class="iframe-container">
             <iframe
               :src="streetViewUrl"
@@ -150,6 +154,9 @@ export default {
       showDialog: false,
     };
   },
+  props: {
+    property: Object,
+  },
   methods: {
     formatPrice(value) {
       var formatter = new Intl.NumberFormat("es-MX", {
@@ -160,12 +167,6 @@ export default {
       return formatter.format(value);
     },
   },
-  props: {
-    property: Object,
-  },
-
-  components: {},
-
   computed: {
     streetViewUrl() {
       const iframe = this.property.address.iframe;
@@ -189,11 +190,7 @@ export default {
 };
 </script>
   
-  <style lang="scss" scoped>
-.md-dialog >>> .md-dialog-container {
-  max-width: 768px;
-}
-
+<style>
 .iframe-container iframe {
   margin: 0 auto;
   display: block;
@@ -202,6 +199,5 @@ export default {
 .custom-tab {
   color: #ffb020;
 }
-
 </style>
   
