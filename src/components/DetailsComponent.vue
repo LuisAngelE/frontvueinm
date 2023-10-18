@@ -11,17 +11,14 @@
 
       <md-tabs md-dynamic-height class="custom-tab">
         <md-tab md-label="Galería">
-          <div v-bind:id="'c' + property.id">
-            <div v-viewer>
-              <div class="image-container">
+          <div v-viewer>
+            <div v-bind:id="'c' + property.id">
               <img
-                class="img-fluid img-cover"
                 v-for="(image, index) in property.images"
                 :key="index"
                 :src="image.url"
-                style="width: 200px; height: 200px;"
+                style="width: 180px; height: 180px"
               />
-            </div>
             </div>
           </div>
         </md-tab>
@@ -30,9 +27,13 @@
           <div class="iframe-container">
             <iframe
               :srcdoc="property.address.iframe"
-              style="width: 100%; height: 350px"
-            >
-            </iframe>
+              style="
+                width: 100vh;
+                height: 100vh;
+                overflow-x: hidden;
+                overflow-y: hidden;
+              "
+            ></iframe>
           </div>
         </md-tab>
 
@@ -134,21 +135,26 @@
       </md-tabs>
 
       <md-dialog-actions>
-        <md-button
-          class="md-primary"
+        <button
           @click="showDialog = false"
-          style="color: #ffb020"
-          >Cerrar</md-button
+          type="button"
+          class="btn"
+          style="background-color: #ffb020; color: white"
         >
+          Cerrar
+        </button>
       </md-dialog-actions>
     </md-dialog>
-
-    <md-button
-      class="md-primary"
-      @click="showDialog = true"
-      style="color: #ffb020"
-      >Más Detalles</md-button
-    >
+    <div style="text-align: center">
+      <button
+        @click="showDialog = true"
+        type="button"
+        class="btn"
+        style="background-color: #ffb020; color: white"
+      >
+        Más Detalles
+      </button>
+    </div>
   </div>
 </template>
   
@@ -183,13 +189,10 @@ export default {
         const lat = parseFloat(matches[2]);
         const lng = parseFloat(matches[1]);
 
-        console.log(lat, lng);
-
         const apiKey = "AIzaSyD7HfdUOFBcaGFd3hfS-MQr4X5Qi8hTGCo";
         const streetViewBaseUrl =
           "https://www.google.com/maps/embed/v1/streetview";
         const streetViewUrl = `${streetViewBaseUrl}?key=${apiKey}&location=${lat},${lng}`;
-        console.log(streetViewUrl);
         return streetViewUrl;
       } else {
         return "https://www.google.com/maps/embed/v1/streetview?key=AIzaSyD7HfdUOFBcaGFd3hfS-MQr4X5Qi8hTGCo&location=19.276073,-99.660444";

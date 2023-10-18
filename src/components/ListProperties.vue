@@ -25,7 +25,7 @@
           </div>
           <div class="text-center">
             <span class="md-subheading">
-              <b style="color: rgb(255, 165, 0)">
+              <b style="color: #ffb020">
                 {{ prop.name }}
               </b>
             </span>
@@ -36,7 +36,7 @@
               <i
                 class="fa fa-map-marker"
                 aria-hidden="true"
-                style="color: rgb(255, 165, 0)"
+                style="color: #ffb020"
               ></i>
               {{ prop.address.street_name }}
             </span>
@@ -46,7 +46,7 @@
                 <i
                   class="fa fa-key"
                   aria-hidden="true"
-                  style="color: rgb(255, 165, 0)"
+                  style="color: #ffb020"
                 ></i>
 
                 {{ prop.rules[0].name }}
@@ -56,7 +56,7 @@
                 <i
                   class="fa fa-money"
                   aria-hidden="true"
-                  style="color: rgb(255, 165, 0)"
+                  style="color: #ffb020"
                 ></i>
                 {{ formatPrice(prop.rules[0].detail.final_price) }}MXN
               </md-chip>
@@ -67,7 +67,7 @@
                 <i
                   class="fa fa-home"
                   aria-hidden="true"
-                  style="color: rgb(255, 165, 0)"
+                  style="color: #ffb020"
                 ></i>
 
                 {{ prop.category.name }}
@@ -77,7 +77,7 @@
                 <i
                   class="fa fa-square-o"
                   aria-hidden="true"
-                  style="color: rgb(255, 165, 0)"
+                  style="color: #ffb020"
                 >
                 </i>
                 {{ prop.details.size_total }}M²
@@ -93,27 +93,32 @@
           </md-card-expand>
         </md-card>
       </div>
-    </div>
-    <br>
+      <br />
     <div class="text-center">
-      <div class="">
-      <a href="https://testadmin.mibien.mx/iniciar-sesion">
-        <button
-          type="button"
-          class="btn btn-outline-warning me-md-4"
-          disabled
-          style="color: rgb(255, 165, 0)"
-        >
-          Iniciar sesión
-        </button>
-      </a>
+      <div>
+        <a href="https://testadmin.mibien.mx/iniciar-sesion">
+          <button
+            type="button"
+            class="btn btn-outline-warning me-md-4"
+            disabled
+            style="color: #ffb020"
+          >
+            Iniciar sesión
+          </button>
+        </a>
 
-      <a href="https://testadmin.mibien.mx/registrarme">
-        <button type="button" class="btn btn-warning" style="color: white">
-          Crear Cuenta
-        </button>
-      </a>
+        <a href="https://testadmin.mibien.mx/registrarme">
+          <button
+            type="button"
+            class="btn"
+            style="background-color: #ffb020; color: white"
+          >
+            Crear Cuenta
+          </button>
+        </a>
+      </div>
     </div>
+    
     </div>
   </div>
 </template>

@@ -9,7 +9,7 @@
       <div class="md-layout-item lg-layout-item">
         <MapComponent :info="infoprops" />
         <div class="md-layout md-gutter">
-          <div class="md-layout-item" style="margin-left: 15px">
+          <div class="md-layout-item">
             <md-field>
               <label>Tipo de operación:</label>
               <md-select v-model="selected_service" multiple>
@@ -28,7 +28,7 @@
             </md-field>
           </div>
 
-          <div class="md-layout-item" style="margin-left: 15px">
+          <div class="md-layout-item">
             <md-field>
               <label>Categorias:</label>
               <md-select v-model="selected_category" multiple>
@@ -46,8 +46,9 @@
               </md-select>
             </md-field>
           </div>
+        
 
-          <div class="md-layout-item" style="margin-left: 15px">
+          <div class="md-layout-item">
             <md-field>
               <label>Nombre o Dirección.</label>
               <md-textarea
@@ -59,6 +60,8 @@
             </md-field>
           </div>
         </div>
+          
+        
         <div id="map" style="height: 70vh"></div>
       </div>
       <div class="md-layout-item lg-layout-item">
@@ -183,7 +186,7 @@ export default {
 <style>
 .results {
   font-size: 30px;
-  color: rgb(255, 165, 0);
+  color: #ffb020;
   margin-right: 1cm;
   text-align: center;
 }
@@ -192,4 +195,5 @@ export default {
   display: flex;
   justify-content: center;
 }
+
 </style>

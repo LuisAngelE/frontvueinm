@@ -4,14 +4,18 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-    <md-button
-      class="md-primary"
-      style="color: #ffb020"
-      @click="showDialog = true"
-      >Contactar</md-button
-    >
+    <div style="text-align: center">
+      <button
+        @click="showDialog = true"
+        type="button"
+        class="btn"
+        style="background-color: #ffb020; color: white"
+      >
+        Contactar
+      </button>
+    </div>
     <md-dialog :md-active.sync="showDialog">
-      <md-dialog-title class="text-center" style="color: rgb(255, 165, 0)"
+      <md-dialog-title class="text-center" style="color: #ffb020"
         >Datos de contacto<br />En breve nos pondremos en contacto
         contigo</md-dialog-title
       >
@@ -42,22 +46,37 @@
           </md-field>
 
           <div class="d-flex justify-content-center">
-            <md-button type="submit" class="md-primary" style="color: #ffb020"
-              >Contactar <br /><i class="fa fa-phone" aria-hidden="true"></i
-            ></md-button>
+            <div>
+              <button
+                type="submit"
+                class="btn"
+                style="background-color: #ffb020; color: white"
+              >
+                <i class="fa fa-phone" aria-hidden="true"> Contactar</i>
+              </button>
+            </div>
 
-            <md-button
-              class="md-primary"
-              style="color: #06cf9c"
-              @click="clickBtn()"
-              >Whatsapp <br /><i class="fa fa-whatsapp" aria-hidden="true"></i>
-            </md-button>
-            <md-button
-              class="md-primary"
-              style="color: #ff0000"
-              @click="showDialog = false"
-              >Cancelar <br /><i class="fa fa-times" aria-hidden="true"></i>
-            </md-button>
+            <div>
+              <button
+                type="button"
+                class="btn"
+                @click="clickBtn()"
+                style="background-color: #06cf9c; color: white"
+              >
+                <i class="fa fa-whatsapp" aria-hidden="true"> Whatsapp</i>
+              </button>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                class="btn"
+                style="background-color: #ff0000; color: white"
+                @click="showDialog = false"
+              >
+                <i class="fa fa-times" aria-hidden="true"> Cancelar</i>
+              </button>
+            </div>
           </div>
         </md-tab>
       </form>

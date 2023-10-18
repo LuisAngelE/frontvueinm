@@ -5,9 +5,6 @@
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
     <div class="constrain">
-      <a href="https://pruebitas.mibien.mx/sobre-nosotros/">
-        <div class="mi-bien">MiBien</div>
-      </a>
       <b-form-input
         type="text"
         id="place_input"
@@ -49,6 +46,11 @@ export default {
       }
     };
     document.head.appendChild(script);
+  },
+  watch: {
+    info() {
+      this.datitos();
+    },
   },
   methods: {
     askForGeolocationPermission() {
@@ -103,14 +105,14 @@ export default {
           const lat = parseFloat(matches[2]);
           const lng = parseFloat(matches[1]);
           const iconURL =
-            "https://img.icons8.com/ios-filled/48/null/country-house.png";
+            "https://icones.pro/wp-content/uploads/2021/02/icone-de-la-maison-orange.png";
 
           const marker = new google.maps.Marker({
             position: { lat, lng },
             map: this.map,
             icon: {
               url: iconURL,
-              scaledSize: new google.maps.Size(30, 30),
+              scaledSize: new google.maps.Size(35, 35),
             },
             title: item.name,
           });
@@ -147,7 +149,7 @@ export default {
                     aria-hidden="true"
                     style="color: rgb(255, 165, 0)"
                   ></i>
-                  ${item.rules[0].detail.final_price}
+                  ${item.rules[0].detail.final_price}MXN
                 </h6>
               </div>
               <div style="color: black;">
@@ -180,7 +182,6 @@ export default {
         }
       });
     },
-
     initAutocomplete() {
       const input = document.getElementById("place_input");
       if (!(input instanceof HTMLInputElement)) {
@@ -200,10 +201,13 @@ export default {
       });
     },
   },
-  watch: {
-    info() {
-      this.datitos();
-    },
+  formatPrice(value) {
+    var formatter = new Intl.NumberFormat("es-MX", {
+      style: "currency",
+      currency: "MXN",
+      minimumFractionDigits: 2,
+    });
+    return formatter.format(value);
   },
 };
 </script>
@@ -211,7 +215,7 @@ export default {
   <style>
 .mi-bien {
   font-size: 30px;
-  color: rgb(255, 165, 0);
+  color: #ffb020;
   margin-right: 1cm;
 }
 
@@ -221,4 +225,5 @@ export default {
   display: flex;
   align-items: center;
 }
+
 </style>
