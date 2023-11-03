@@ -4,7 +4,14 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-
+    <div id="search">
+      <input
+        type="search"
+        id="place_input"
+        placeholder="Buscar Zona"
+        action="search?q="
+      />
+    </div>
     <div class="md-layout md-gutter" style="color: #f6f6f6">
       <div class="md-layout-item lg-layout-item">
         <MapComponent :info="infoprops" />
@@ -46,7 +53,6 @@
               </md-select>
             </md-field>
           </div>
-        
 
           <div class="md-layout-item">
             <md-field>
@@ -60,8 +66,7 @@
             </md-field>
           </div>
         </div>
-          
-        
+
         <div id="map" style="height: 70vh"></div>
       </div>
       <div class="md-layout-item lg-layout-item">
@@ -196,4 +201,15 @@ export default {
   justify-content: center;
 }
 
+#place_input {
+  border-radius: 30px;
+  border: 1px solid black;
+  width: 100%;
+  height: 40px;
+  padding: 15px;
+}
+
+#search {
+  display: flex;
+}
 </style>

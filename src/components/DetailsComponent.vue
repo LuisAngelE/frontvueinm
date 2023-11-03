@@ -8,8 +8,17 @@
       <md-dialog-title style="color: #ffb020">
         {{ property.name }}</md-dialog-title
       >
-
       <md-tabs md-dynamic-height class="custom-tab">
+
+        <!-- <md-tab md-label="Vista 3D">
+          <iframe
+            style="width: 100%; height: 350px"
+            allowfullscreen
+            src="https://my.matterport.com/show/?m=RsKKA9cRJnj"
+          >
+          </iframe>
+        </md-tab> -->
+        
         <md-tab md-label="Galería">
           <div v-viewer>
             <div v-bind:id="'c' + property.id">
@@ -157,8 +166,8 @@
     </div>
   </div>
 </template>
-  
-  <script>
+
+<script>
 export default {
   name: "DetailsComponent",
   data() {
@@ -181,6 +190,7 @@ export default {
   },
   computed: {
     streetViewUrl() {
+      console.log(this.property, "la dataaa")
       const iframe = this.property.address.iframe;
 
       const matches = iframe.match(/!2d([\d.-]+)!3d([\d.-]+)/);
@@ -201,7 +211,7 @@ export default {
   },
 };
 </script>
-  
+
 <style>
 .iframe-container iframe {
   margin: 0 auto;
@@ -212,4 +222,3 @@ export default {
   color: #ffb020;
 }
 </style>
-  

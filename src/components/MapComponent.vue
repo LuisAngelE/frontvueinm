@@ -1,21 +1,13 @@
-  <template>
+<template>
   <div>
     <link
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-    <div class="constrain">
-      <b-form-input
-        type="text"
-        id="place_input"
-        aria-label="Large text input with switch"
-        placeholder="Buscar Zona"
-      ></b-form-input>
-    </div>
   </div>
 </template>
 
-  <script>
+<script>
 /* eslint-disable no-undef */
 
 export default {
@@ -72,6 +64,7 @@ export default {
       }
     },
     initMap(argCoords) {
+      let currentInfoWindow = null;
       if (typeof google === "undefined") {
         setTimeout(() => {
           this.initMap(argCoords);
@@ -84,7 +77,7 @@ export default {
       });
       const iconUser =
         "https://cdn.iconscout.com/icon/premium/png-512-thumb/user-location-1890435-1600861.png?f=webp&w=256";
-      this.marker = new google.maps.Marker({
+      const marker = new google.maps.Marker({
         position: argCoords || this.argCoords,
         map: this.map,
         icon: {
@@ -93,6 +86,26 @@ export default {
         },
         title: "Mi Ubicación Actual",
       });
+
+      const infoWindow = new google.maps.InfoWindow({
+        content: `
+          <div style="color: black;">
+            <h6>
+              Mi Ubicación Actual
+            </h6>
+          </div>
+        `,
+      });
+
+      marker.addListener("click", () => {
+        if (currentInfoWindow) {
+          currentInfoWindow.close();
+        }
+        infoWindow.open(this.map, marker);
+
+        currentInfoWindow = infoWindow;
+      });
+
       this.initAutocomplete();
       this.datitos();
     },
@@ -211,19 +224,3 @@ export default {
   },
 };
 </script>
-
-  <style>
-.mi-bien {
-  font-size: 30px;
-  color: #ffb020;
-  margin-right: 1cm;
-}
-
-.constrain {
-  max-width: 2000px;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-}
-
-</style>
