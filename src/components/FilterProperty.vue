@@ -4,16 +4,19 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-    <div id="search">
-      <input
-        type="search"
-        id="place_input"
-        placeholder="Buscar Zona"
-        action="search?q="
-      />
-    </div>
-    <div class="md-layout md-gutter" style="color: #f6f6f6">
-      <div class="md-layout-item lg-layout-item">
+    <div class="md-layout md-gutter">
+      <div
+        class="md-layout-item lg-layout-item"
+        v-if="vistaActual === 'vista1'"
+      >
+        <div id="search">
+          <input
+            type="search"
+            id="place_input"
+            placeholder="Buscar Zona"
+            action="search?q="
+          />
+        </div>
         <MapComponent :info="infoprops" />
         <div class="md-layout md-gutter">
           <div class="md-layout-item">
@@ -82,7 +85,17 @@
             v-if="loading"
           ></md-progress-spinner>
         </div>
-        <ListProperties :theprop="searchResults" />
+
+        <ListProperties
+          :theprop="searchResults"
+          @openNewView="abrirNuevaVista"
+          v-if="vistaActual === 'vista1'"
+        />
+        <ViewComponent
+          :property="prop"
+          @regresarVista1="regresarVista1"
+          v-if="vistaActual === 'vista2'"
+        />
       </div>
     </div>
   </div>
@@ -91,6 +104,7 @@
 <script>
 import MapComponent from "../components/MapComponent.vue";
 import ListProperties from "../components/ListProperties.vue";
+import ViewComponent from "../components/ViewComponent.vue";
 
 import axios from "axios";
 
@@ -98,6 +112,7 @@ export default {
   name: "FilterProperty",
   data() {
     return {
+      vistaActual: "vista1",
       selected_category: "",
       selected_service: "",
       searchTerm: "",
@@ -113,6 +128,7 @@ export default {
   components: {
     MapComponent,
     ListProperties,
+    ViewComponent,
   },
   mounted() {
     axios
@@ -140,6 +156,7 @@ export default {
       .then((response) => {
         this.infoprops = response.data.data;
         this.searchResults = response.data.data;
+        this.prop = response.data.data;
       })
       .catch((error) => {
         console.log(error);
@@ -148,6 +165,13 @@ export default {
       .finally(() => (this.loading = false));
   },
   methods: {
+    regresarVista1() {
+      this.vistaActual = "vista1"; // Cambiar a la vista 1
+    },
+    abrirNuevaVista(property) {
+      this.vistaActual = "vista2";
+      this.prop = property;
+    },
     search() {
       if (
         this.selected_category.length > 0 ||

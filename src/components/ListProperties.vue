@@ -87,13 +87,25 @@
 
           <md-card-expand>
             <md-card-actions md-alignment="space-between">
-              <DetailsComponent :property="prop" />
-              <VisitComponent :property="prop.id" />
+              <br />
+              <button
+                @click="abrirNuevaVista(prop)"
+                type="button"
+                class="btn"
+                style="
+                  background-color: #ffb020;
+                  color: white;
+                  display: block;
+                  margin: 0 auto;
+                "
+              >
+                Más Detalles
+              </button>
             </md-card-actions>
           </md-card-expand>
         </md-card>
       </div>
-      <br />
+    </div>
     <div class="text-center">
       <div>
         <a href="https://testadmin.mibien.mx/iniciar-sesion">
@@ -118,15 +130,10 @@
         </a>
       </div>
     </div>
-    
-    </div>
   </div>
 </template>
 
 <script>
-import DetailsComponent from "../components/DetailsComponent.vue";
-import VisitComponent from "../components/VisitComponent.vue";
-
 export default {
   name: "ListProperties",
   data() {
@@ -138,6 +145,9 @@ export default {
     theprop: null,
   },
   methods: {
+    abrirNuevaVista(property) {
+      this.$emit("openNewView", property);
+    },
     formatPrice(value) {
       var formatter = new Intl.NumberFormat("es-MX", {
         style: "currency",
@@ -146,10 +156,6 @@ export default {
       });
       return formatter.format(value);
     },
-  },
-  components: {
-    VisitComponent,
-    DetailsComponent,
   },
 };
 </script>

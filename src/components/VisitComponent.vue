@@ -4,16 +4,12 @@
       rel="stylesheet"
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
-    <div style="text-align: center">
-      <button
-        @click="showDialog = true"
-        type="button"
-        class="btn"
-        style="background-color: #ffb020; color: white"
-      >
-        Contactar
-      </button>
-    </div>
+    <md-button
+      @click="showDialog = true"
+      style="background-color: #ffb020; color: white"
+    >
+      <i class="fa fa-phone" aria-hidden="true"> Contactar</i>
+    </md-button>
     <md-dialog :md-active.sync="showDialog">
       <md-dialog-title class="text-center" style="color: #ffb020"
         >Datos de contacto<br />En breve nos pondremos en contacto
@@ -49,25 +45,12 @@
             <div>
               <button
                 type="submit"
-                class="btn"
+                class="btn me-md-4"
                 style="background-color: #ffb020; color: white"
               >
-                <i class="fa fa-phone" aria-hidden="true"> Contactar</i>
+                <i class="fa fa-phone" aria-hidden="true"> Enviar</i>
               </button>
-            </div>
 
-            <div>
-              <button
-                type="button"
-                class="btn"
-                @click="clickBtn()"
-                style="background-color: #06cf9c; color: white"
-              >
-                <i class="fa fa-whatsapp" aria-hidden="true"> Whatsapp</i>
-              </button>
-            </div>
-
-            <div>
               <button
                 type="button"
                 class="btn"
@@ -103,9 +86,6 @@ export default {
     };
   },
   methods: {
-    clickBtn() {
-      window.location.href = "https://wa.me/7223682545";
-    },
     validateForm: function (e) {
       e.preventDefault();
       if (!this.name) {
