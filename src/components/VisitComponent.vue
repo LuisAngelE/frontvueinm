@@ -68,7 +68,6 @@
 </template>
 
 <script>
-import axios from "axios";
 import Swal from "sweetalert2";
 
 export default {
@@ -142,8 +141,8 @@ export default {
           icon: "error",
         });
       }
-      axios
-        .post("https://api.mibien.mx/api/property/book", {
+      this.$http
+        .post("/property/book", {
           name: this.name,
           message: this.message,
           phone: this.phone,

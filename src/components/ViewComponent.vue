@@ -33,7 +33,7 @@
                 >
                   <b-carousel
                     :id="'carousel-' + property.id"
-                    :interval="2000"
+                    :interval="0"
                     controls
                   >
                     <b-carousel-slide
@@ -56,7 +56,7 @@
               <md-tab id="tab4" md-label="Vista de Calle">
                 <iframe
                   :src="streetViewUrl"
-                  style="width: 100vh; height: 70vh"
+                  style="width: 100vh; height: 60vh"
                 ></iframe>
               </md-tab>
             </md-tabs>

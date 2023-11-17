@@ -22,6 +22,16 @@ import "viewerjs/dist/viewer.css";
 import VueViewer from "v-viewer";
 Vue.use(VueViewer);
 
+import axios from "axios";
+Vue.prototype.$http = axios.create({
+  // Produccion
+  baseURL: "https://api.mibien.mx/api",
+  // Local
+  //baseURL: "http://127.0.0.1:8000/api",
+});
+
+Vue.config.productionTip = false;
+
 new Vue({
   render: (h) => h(App),
 }).$mount("#app");

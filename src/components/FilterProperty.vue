@@ -106,8 +106,6 @@ import MapComponent from "../components/MapComponent.vue";
 import ListProperties from "../components/ListProperties.vue";
 import ViewComponent from "../components/ViewComponent.vue";
 
-import axios from "axios";
-
 export default {
   name: "FilterProperty",
   data() {
@@ -131,35 +129,37 @@ export default {
     ViewComponent,
   },
   mounted() {
-    axios
-      .get("https://api.mibien.mx/api/categories")
+    this.$http
+      .get("/categories")
       .then((response) => {
         this.categories = response.data.data;
       })
       .catch((error) => {
-        console.log(error);
+        console.error("Error al obtener datos:", error);
         this.errored = true;
       })
       .finally(() => (this.loading = false));
-    axios
-      .get("https://api.mibien.mx/api/services")
+
+    this.$http
+      .get("/services")
       .then((response) => {
         this.services = response.data.data;
       })
       .catch((error) => {
-        console.log(error);
+        console.error("Error al obtener datos:", error);
         this.errored = true;
       })
       .finally(() => (this.loading = false));
-    axios
-      .get("https://api.mibien.mx/api/properties")
+
+    this.$http
+      .get("/properties")
       .then((response) => {
         this.infoprops = response.data.data;
         this.searchResults = response.data.data;
         this.prop = response.data.data;
       })
       .catch((error) => {
-        console.log(error);
+        console.error("Error al obtener datos:", error);
         this.errored = true;
       })
       .finally(() => (this.loading = false));
@@ -179,8 +179,9 @@ export default {
         this.searchTerm.length > 0
       ) {
         this.loading = true;
-        axios
-          .get("https://api.mibien.mx/api/properties", {
+
+        this.$http
+          .get("/properties", {
             params: {
               categorias: this.selected_category ?? undefined,
               tipos: this.selected_service ?? undefined,
@@ -192,11 +193,10 @@ export default {
             this.searchResults = response.data.data;
           })
           .catch((error) => {
-            console.error(error);
+            console.error("Error al obtener datos:", error);
+            this.errored = true;
           })
-          .finally(() => {
-            this.loading = false;
-          });
+          .finally(() => (this.loading = false));
       }
     },
   },
