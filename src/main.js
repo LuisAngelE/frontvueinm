@@ -1,6 +1,18 @@
 import Vue from "vue";
 import App from "./App.vue";
 
+import axios from "axios";
+Vue.prototype.$http = axios.create({
+  // Produccion
+  baseURL: "https://api.mibien.mx/api",
+
+  // Test
+  //baseURL: "https://testapi.mibien.mx/api",
+
+  // Local
+  //baseURL: "http://127.0.0.1:8000/api",
+});
+
 import Swal from "sweetalert2";
 Vue.prototype.$swal = Swal;
 
@@ -21,14 +33,6 @@ Vue.use(VueRouter);
 import "viewerjs/dist/viewer.css";
 import VueViewer from "v-viewer";
 Vue.use(VueViewer);
-
-import axios from "axios";
-Vue.prototype.$http = axios.create({
-  // Produccion
-  baseURL: "https://api.mibien.mx/api",
-  // Local
-  //baseURL: "http://127.0.0.1:8000/api",
-});
 
 Vue.config.productionTip = false;
 
