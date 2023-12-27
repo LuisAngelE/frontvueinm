@@ -74,17 +74,17 @@
       </div>
       <div class="md-layout-item lg-layout-item">
         <br />
-        <h2 class="results" v-if="searchResults.length === 0">
-          ¡ No se Encontraron Resultados !
-        </h2>
-        <div class="spinner">
+        <div class="spinner" v-if="loading">
           <md-progress-spinner
             class="md-accent"
             :md-stroke="5"
             md-mode="indeterminate"
-            v-if="loading"
           ></md-progress-spinner>
         </div>
+
+        <!-- <h2 class="results" v-if="searchResults.length === 0">
+          ¡ No se Encontraron Resultados !
+        </h2> -->
 
         <ListProperties
           :theprop="searchResults"

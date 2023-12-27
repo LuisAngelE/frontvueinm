@@ -173,17 +173,10 @@
           </div> -->
           <br />
           <div class="row justify-content-center">
-            <div class="col-md-4 text-center">
+             <!--<div class="col-md-4 text-center">
               <VisitComponent :property="property.id" />
-            </div>
-            <div class="col-md-4 text-center">
-              <md-button
-                @click="clickBtn()"
-                style="background-color: #49c95a; color: white"
-              >
-                <i class="fa fa-whatsapp" aria-hidden="true"> Whatsapp</i>
-              </md-button>
-            </div>
+            </div> -->
+
             <div class="col-md-4 text-center">
               <md-button
                 @click="regresarVista1"
@@ -205,14 +198,13 @@
 </template>
 
 <script>
-import VisitComponent from "../components/VisitComponent.vue";
 
 export default {
   props: {
     property: Object,
   },
   components: {
-    VisitComponent,
+
   },
   methods: {
     clickBtn() {

@@ -12,8 +12,8 @@
     </md-button>
     <md-dialog :md-active.sync="showDialog">
       <md-dialog-title class="text-center" style="color: #ffb020"
-        >Datos de contacto<br />En breve nos pondremos en contacto
-        contigo</md-dialog-title
+        >Datos de contacto<br />En breve nos pondremos en contacto contigo para
+        agendar tu visita</md-dialog-title
       >
       <form @submit="validateForm">
         <md-tab>
@@ -33,6 +33,14 @@
           </md-field>
 
           <md-field>
+            <md-input
+              v-model="datetime"
+              type="datetime-local"
+              md-autogrow
+            ></md-input>
+          </md-field>
+
+          <md-field>
             <label>Mensaje:</label>
             <md-textarea
               v-model="message"
@@ -43,22 +51,18 @@
 
           <div class="d-flex justify-content-center">
             <div>
-              <button
-                type="submit"
-                class="btn me-md-4"
-                style="background-color: #ffb020; color: white"
-              >
-                <i class="fa fa-phone" aria-hidden="true"> Enviar</i>
-              </button>
-
-              <button
-                type="button"
-                class="btn"
+              <md-button
                 style="background-color: #ff0000; color: white"
                 @click="showDialog = false"
               >
                 <i class="fa fa-times" aria-hidden="true"> Cancelar</i>
-              </button>
+              </md-button>
+              <md-button
+                type="submit"
+                style="background-color: #ffb020; color: white"
+              >
+                <i class="fa fa-phone" aria-hidden="true"> Enviar</i>
+              </md-button>
             </div>
           </div>
         </md-tab>
@@ -79,6 +83,7 @@ export default {
       showDialog: false,
       name: null,
       message: null,
+      datetime: null,
       phone: null,
       email: null,
       property_id: this.property,
@@ -132,6 +137,15 @@ export default {
           icon: "error",
         });
       }
+      if (!this.datetime) {
+        return Swal.fire({
+          showConfirmButton: false,
+          timer: 3000,
+          title: "Oops..",
+          text: "Debes agregar la fecha de tu cita",
+          icon: "error",
+        });
+      }
       if (!this.message) {
         return Swal.fire({
           showConfirmButton: false,
@@ -145,6 +159,7 @@ export default {
         .post("/property/book", {
           name: this.name,
           message: this.message,
+          datetime: this.datetime,
           phone: this.phone,
           email: this.email,
           property_id: this.property_id,
@@ -153,12 +168,12 @@ export default {
           Swal.fire({
             icon: "success",
             title: "Bien hecho",
-            text: "Cita registrada con exito!",
-            timer: 4000,
+            text: "¡Tu cita se ha registrado con éxito! Muy Pronto nos pondremos en contacto contigo",
           }).then((result) => {
             if (result.value) {
               this.name = "";
               this.message = "";
+              this.datetime = "";
               this.phone = "";
               this.email = "";
             }

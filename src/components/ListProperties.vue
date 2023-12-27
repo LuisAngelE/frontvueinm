@@ -86,22 +86,27 @@
           </div>
 
           <md-card-expand>
-            <md-card-actions md-alignment="space-between">
-              <br />
-              <button
+            <div class="button-container">
+              <md-button
                 @click="abrirNuevaVista(prop)"
-                type="button"
-                class="btn"
-                style="
-                  background-color: #ffb020;
-                  color: white;
-                  display: block;
-                  margin: 0 auto;
-                "
+                style="background-color: #ffb020; color: white"
               >
+                <i class="fa fa-plus" aria-hidden="true"></i>
+
                 Más Detalles
-              </button>
-            </md-card-actions>
+              </md-button>
+              <VisitComponent :property="prop.id" />
+            </div>
+
+            <div class="button-container">
+              <md-button
+                @click="clickBtn()"
+                style="background-color: #49c95a; color: white"
+              >
+                <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                Whatsapp
+              </md-button>
+            </div>
           </md-card-expand>
         </md-card>
       </div>
@@ -134,6 +139,8 @@
 </template>
 
 <script>
+import VisitComponent from "../components/VisitComponent.vue";
+
 export default {
   name: "ListProperties",
   data() {
@@ -141,10 +148,16 @@ export default {
       properties: null,
     };
   },
+  components: {
+    VisitComponent,
+  },
   props: {
     theprop: null,
   },
   methods: {
+    clickBtn() {
+      window.location.href = "https://wa.me/7223682545";
+    },
     abrirNuevaVista(property) {
       this.$emit("openNewView", property);
     },
@@ -171,7 +184,7 @@ export default {
 
 .md-card {
   width: 300px;
-  height: 400px;
+  height: 450px;
   margin: 4px;
   display: inline-block;
   vertical-align: top;
@@ -184,5 +197,11 @@ export default {
   padding: 14px 28px;
   cursor: pointer;
   border-radius: 5px;
+}
+
+.button-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 </style>
