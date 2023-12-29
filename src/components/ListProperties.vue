@@ -113,7 +113,7 @@
     </div>
     <div class="text-center">
       <div>
-        <a href="https://testadmin.mibien.mx/iniciar-sesion">
+        <a href="https://admin.mibien.mx/iniciar-sesion">
           <button
             type="button"
             class="btn btn-outline-warning me-md-4"
@@ -124,7 +124,7 @@
           </button>
         </a>
 
-        <a href="https://testadmin.mibien.mx/registrarme">
+        <a href="https://admin.mibien.mx/registrarme">
           <button
             type="button"
             class="btn"
