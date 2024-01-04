@@ -6,66 +6,67 @@
     />
     <md-button
       @click="showDialog = true"
-      style="background-color: #ffb020; color: white"
+      style="background-color: #ae445a; color: white"
     >
-      <i class="fa fa-phone" aria-hidden="true"> Contactar</i>
+      Agendar una visita
     </md-button>
     <md-dialog :md-active.sync="showDialog">
       <md-dialog-title class="text-center" style="color: #ffb020"
         >Datos de contacto<br />En breve nos pondremos en contacto contigo para
         agendar tu visita</md-dialog-title
       >
-      <form @submit="validateForm">
-        <md-tab>
-          <md-field>
-            <label>Nombre Completo:</label>
-            <md-textarea v-model="name" type="text" md-autogrow></md-textarea>
-          </md-field>
+      <form @submit.prevent="validateForm">
+        <md-content class="md-scrollbar">
+          <md-tab>
+            <md-field>
+              <label>Nombre Completo:</label>
+              <md-input v-model="name" type="text" md-autogrow></md-input>
+            </md-field>
 
-          <md-field>
-            <label>Telefono:</label>
-            <md-input v-model="phone" type="number" md-autogrow></md-input>
-          </md-field>
+            <md-field>
+              <label>Teléfono:</label>
+              <md-input v-model="phone" type="tel" md-autogrow></md-input>
+            </md-field>
 
-          <md-field>
-            <label>Correo Electronico:</label>
-            <md-textarea v-model="email" type="email" md-autogrow></md-textarea>
-          </md-field>
+            <md-field>
+              <label>Correo Electrónico:</label>
+              <md-input v-model="email" type="email" md-autogrow></md-input>
+            </md-field>
 
-          <md-field>
-            <md-input
-              v-model="datetime"
-              type="datetime-local"
-              md-autogrow
-            ></md-input>
-          </md-field>
+            <md-field>
+              <label>Fecha y Hora:</label>
+              <md-input
+                v-model="datetime"
+                type="datetime-local"
+                md-autogrow
+              ></md-input>
+            </md-field>
 
-          <md-field>
-            <label>Mensaje:</label>
-            <md-textarea
-              v-model="message"
-              type="text"
-              md-autogrow
-            ></md-textarea>
-          </md-field>
+            <md-field>
+              <label>Mensaje:</label>
+              <md-textarea
+                v-model="message"
+                type="text"
+                md-autogrow
+              ></md-textarea>
+            </md-field>
 
-          <div class="d-flex justify-content-center">
-            <div>
+            <div class="d-flex justify-content-center">
               <md-button
                 style="background-color: #ff0000; color: white"
                 @click="showDialog = false"
               >
-                <i class="fa fa-times" aria-hidden="true"> Cancelar</i>
+                Cancelar
               </md-button>
               <md-button
                 type="submit"
                 style="background-color: #ffb020; color: white"
               >
-                <i class="fa fa-phone" aria-hidden="true"> Enviar</i>
+                Enviar
               </md-button>
             </div>
-          </div>
-        </md-tab>
+          </md-tab>
+        </md-content>
       </form>
     </md-dialog>
   </div>
@@ -176,6 +177,7 @@ export default {
               this.datetime = "";
               this.phone = "";
               this.email = "";
+              window.location.reload();
             }
           });
         })
@@ -203,3 +205,15 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped>
+.md-dialog >>> .md-dialog-container {
+  max-width: 768px;
+}
+
+.md-content {
+  max-width: 800px;
+  max-height: 400px;
+  overflow: auto;
+}
+</style>

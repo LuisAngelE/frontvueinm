@@ -62,14 +62,13 @@
               </md-chip>
             </div>
 
-            <div>
+            <div style="display: block; margin-bottom: 10px">
               <md-chip md-static>
                 <i
                   class="fa fa-home"
                   aria-hidden="true"
                   style="color: #ffb020"
                 ></i>
-
                 {{ prop.category.name }}
               </md-chip>
 
@@ -83,15 +82,26 @@
                 {{ prop.details.size_total }}M²
               </md-chip>
             </div>
+            <div>
+              <md-chip md-static>
+                <i
+                  class="fa fa-user"
+                  aria-hidden="true"
+                  style="color: #ffb020"
+                ></i>
+                Propietario:
+                {{ prop.owner.name }}
+              </md-chip>
+            </div>
           </div>
-
+          <br />
           <md-card-expand>
             <div class="button-container">
               <md-button
                 @click="abrirNuevaVista(prop)"
                 style="background-color: #ffb020; color: white"
               >
-                <i class="fa fa-plus" aria-hidden="true"></i>
+                <!-- <i class="fa fa-plus" aria-hidden="true"></i> -->
 
                 Más Detalles
               </md-button>
@@ -184,7 +194,7 @@ export default {
 
 .md-card {
   width: 300px;
-  height: 450px;
+  height: 500px;
   margin: 4px;
   display: inline-block;
   vertical-align: top;
