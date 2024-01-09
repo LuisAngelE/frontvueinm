@@ -109,13 +109,12 @@
             </div>
 
             <div class="button-container">
-              <md-button
-                @click="clickBtn()"
-                style="background-color: #49c95a; color: white"
-              >
-                <i class="fa fa-whatsapp" aria-hidden="true"></i>
-                Whatsapp
-              </md-button>
+              <a :href="'https://wa.me/' + prop.owner.phone_number">
+                <md-button style="background-color: #49c95a; color: white">
+                  <i class="fa fa-whatsapp" aria-hidden="true"></i>
+                  Whatsapp
+                </md-button>
+              </a>
             </div>
           </md-card-expand>
         </md-card>
@@ -165,9 +164,6 @@ export default {
     theprop: null,
   },
   methods: {
-    clickBtn() {
-      window.location.href = "https://wa.me/7223682545";
-    },
     abrirNuevaVista(property) {
       this.$emit("openNewView", property);
     },
