@@ -18,8 +18,11 @@
           />
         </div>
         <MapComponent :info="infoprops" />
-        <div class="md-layout md-gutter">
-          <div class="md-layout-item">
+
+        <div class="md-layout md-gutter md-alignment-center">
+          <div
+            class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+          >
             <md-field>
               <label>Tipo de operación:</label>
               <md-select v-model="selected_service" multiple>
@@ -37,8 +40,9 @@
               </md-select>
             </md-field>
           </div>
-
-          <div class="md-layout-item">
+          <div
+            class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+          >
             <md-field>
               <label>Categorias:</label>
               <md-select v-model="selected_category" multiple>
@@ -56,8 +60,9 @@
               </md-select>
             </md-field>
           </div>
-
-          <div class="md-layout-item">
+          <div
+            class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+          >
             <md-field>
               <label>Nombre o Dirección.</label>
               <md-textarea
@@ -73,18 +78,27 @@
         <div id="map" style="height: 70vh"></div>
       </div>
       <div class="md-layout-item lg-layout-item">
-        <br />
-        <div class="spinner" v-if="loading">
-          <md-progress-spinner
-            class="md-accent"
-            :md-stroke="5"
-            md-mode="indeterminate"
-          ></md-progress-spinner>
+        <div
+          v-if="loading"
+          class="alert alert-warning align-text-center container text-center"
+        >
+          <strong>Cargando Información...</strong>
         </div>
-
-        <!-- <h2 class="results" v-if="searchResults.length === 0">
-          ¡ No se Encontraron Resultados !
-        </h2> -->
+        <div
+          v-if="errored"
+          class="alert alert-danger align-items-center container text-center"
+        >
+          <strong
+            >No es posible obtener la información en este momento, por favor
+            recargue nuevamente o intente más tarde.</strong
+          >
+        </div>
+        <div
+          v-if="!loading && !errored && searchResults.length === 0"
+          class="alert alert-info align-text-center container text-center"
+        >
+          <strong>No hay resultados para la búsqueda actual.</strong>
+        </div>
 
         <ListProperties
           :theprop="searchResults"
@@ -213,18 +227,6 @@ export default {
 
 <!-- Estilos del Componente -->
 <style>
-.results {
-  font-size: 30px;
-  color: #ffb020;
-  margin-right: 1cm;
-  text-align: center;
-}
-
-.spinner {
-  display: flex;
-  justify-content: center;
-}
-
 #place_input {
   border-radius: 30px;
   border: 1px solid black;
@@ -232,7 +234,6 @@ export default {
   height: 40px;
   padding: 15px;
 }
-
 #search {
   display: flex;
 }

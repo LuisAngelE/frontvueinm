@@ -132,7 +132,6 @@
             Iniciar sesión
           </button>
         </a>
-
         <a href="https://admin.mibien.mx/registrarme">
           <button
             type="button"
@@ -182,10 +181,8 @@ export default {
 <style>
 .md-content {
   max-width: 100vh;
-  max-height: 85vh;
+  max-height: 90vh;
   overflow: auto;
-  display: flex;
-  justify-content: center;
 }
 
 .md-card {
@@ -195,14 +192,6 @@ export default {
   display: inline-block;
   vertical-align: top;
   border-radius: 10%;
-}
-
-.btn {
-  border: none;
-  color: black;
-  padding: 14px 28px;
-  cursor: pointer;
-  border-radius: 5px;
 }
 
 .button-container {

@@ -34,7 +34,6 @@
             </md-field>
 
             <md-field>
-              <label>Fecha y Hora:</label>
               <md-input
                 v-model="datetime"
                 type="datetime-local"
@@ -207,10 +206,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.md-dialog >>> .md-dialog-container {
-  max-width: 768px;
-}
-
 .md-content {
   max-width: 800px;
   max-height: 400px;
