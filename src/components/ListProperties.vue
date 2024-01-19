@@ -13,7 +13,7 @@
             style="margin: 5"
             v-viewer
           >
-            <b-carousel :id="'carousel-' + prop.id" :interval="0" controls>
+            <b-carousel :id="'carousel-' + prop.id" :interval="3000" controls>
               <b-carousel-slide
                 v-for="(image, index) in prop.images"
                 :key="index"
@@ -183,6 +183,9 @@ export default {
   max-width: 100vh;
   max-height: 90vh;
   overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .md-card {

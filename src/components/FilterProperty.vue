@@ -5,113 +5,118 @@
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
     <div class="md-layout md-gutter">
-      <div
-        class="md-layout-item lg-layout-item"
-        v-if="vistaActual === 'vista1'"
-      >
-        <div id="search">
-          <input
-            type="search"
-            id="place_input"
-            placeholder="Buscar Zona"
-            action="search?q="
+      <div class="col-md-6">
+        <div
+          class="md-layout-item lg-layout-item"
+          v-if="vistaActual === 'vista1'"
+        >
+          <div id="search">
+            <input
+              type="search"
+              id="place_input"
+              placeholder="Buscar Zona"
+              action="search?q="
+            />
+          </div>
+          <MapComponent :info="infoprops" />
+
+          <div class="md-layout md-gutter md-alignment-center">
+            <div
+              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+            >
+              <md-field>
+                <label>Tipo de operación:</label>
+                <md-select v-model="selected_service" multiple>
+                  <b style="margin-left: 30px">Tipo:</b>
+                  <hr />
+                  <md-option
+                    v-for="service in services"
+                    :value="service.name"
+                    :key="service.name"
+                  >
+                    <span>
+                      {{ service.name }}
+                    </span>
+                  </md-option>
+                </md-select>
+              </md-field>
+            </div>
+            <div
+              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+            >
+              <md-field>
+                <label>Categorias:</label>
+                <md-select v-model="selected_category" multiple>
+                  <b style="margin-left: 30px">Tipo:</b>
+                  <hr />
+                  <md-option
+                    v-for="category in categories"
+                    :value="category.name"
+                    :key="category.name"
+                  >
+                    <span>
+                      {{ category.name }}
+                    </span>
+                  </md-option>
+                </md-select>
+              </md-field>
+            </div>
+            <div
+              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+            >
+              <md-field>
+                <label>Nombre o Dirección.</label>
+                <md-textarea
+                  type="text"
+                  v-model="searchTerm"
+                  md-autogrow
+                  @input="search"
+                ></md-textarea>
+              </md-field>
+            </div>
+          </div>
+
+          <div id="map" style="height: 70vh"></div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="md-layout-item lg-layout-item">
+          <div
+            v-if="!errored && loading"
+            class="alert alert-warning align-text-center container text-center"
+          >
+            <strong>Cargando Información...</strong>
+          </div>
+          <div
+            v-if="errored"
+            class="alert alert-danger align-items-center container text-center"
+          >
+            <strong
+              >No es posible obtener la información en este momento, por favor
+              recargue nuevamente o intente más tarde.</strong
+            >
+          </div>
+          <div
+            v-if="!loading && !errored && !success"
+            class="alert alert-info align-text-center container text-center"
+          >
+            <strong>No hay resultados para la búsqueda actual.</strong>
+          </div>
+
+          <ListProperties
+            :theprop="searchResults"
+            @openNewView="abrirNuevaVista"
+            v-if="vistaActual === 'vista1'"
           />
         </div>
-        <MapComponent :info="infoprops" />
-
-        <div class="md-layout md-gutter md-alignment-center">
-          <div
-            class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-          >
-            <md-field>
-              <label>Tipo de operación:</label>
-              <md-select v-model="selected_service" multiple>
-                <b style="margin-left: 30px">Tipo:</b>
-                <hr />
-                <md-option
-                  v-for="service in services"
-                  :value="service.name"
-                  :key="service.name"
-                >
-                  <span>
-                    {{ service.name }}
-                  </span>
-                </md-option>
-              </md-select>
-            </md-field>
-          </div>
-          <div
-            class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-          >
-            <md-field>
-              <label>Categorias:</label>
-              <md-select v-model="selected_category" multiple>
-                <b style="margin-left: 30px">Tipo:</b>
-                <hr />
-                <md-option
-                  v-for="category in categories"
-                  :value="category.name"
-                  :key="category.name"
-                >
-                  <span>
-                    {{ category.name }}
-                  </span>
-                </md-option>
-              </md-select>
-            </md-field>
-          </div>
-          <div
-            class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-          >
-            <md-field>
-              <label>Nombre o Dirección.</label>
-              <md-textarea
-                type="text"
-                v-model="searchTerm"
-                md-autogrow
-                @input="search"
-              ></md-textarea>
-            </md-field>
-          </div>
-        </div>
-
-        <div id="map" style="height: 70vh"></div>
-      </div>
-      <div class="md-layout-item lg-layout-item">
-        <div
-          v-if="loading"
-          class="alert alert-warning align-text-center container text-center"
-        >
-          <strong>Cargando Información...</strong>
-        </div>
-        <div
-          v-if="errored"
-          class="alert alert-danger align-items-center container text-center"
-        >
-          <strong
-            >No es posible obtener la información en este momento, por favor
-            recargue nuevamente o intente más tarde.</strong
-          >
-        </div>
-        <div
-          v-if="!loading && !errored && searchResults.length === 0"
-          class="alert alert-info align-text-center container text-center"
-        >
-          <strong>No hay resultados para la búsqueda actual.</strong>
-        </div>
-
-        <ListProperties
-          :theprop="searchResults"
-          @openNewView="abrirNuevaVista"
-          v-if="vistaActual === 'vista1'"
-        />
-        <ViewComponent
-          :property="prop"
-          @regresarVista1="regresarVista1"
-          v-if="vistaActual === 'vista2'"
-        />
       </div>
     </div>
+    <ViewComponent
+      :property="prop"
+      @regresarVista1="regresarVista1"
+      v-if="vistaActual === 'vista2'"
+    />
   </div>
 </template>
 
@@ -131,6 +136,7 @@ export default {
       infoprops: [],
       searchResults: [],
       loading: true,
+      success: false,
       services: null,
       categories: null,
       errored: false,
@@ -151,8 +157,7 @@ export default {
       .catch((error) => {
         console.error("Error al obtener datos:", error);
         this.errored = true;
-      })
-      .finally(() => (this.loading = false));
+      });
 
     this.$http
       .get("/services")
@@ -162,8 +167,7 @@ export default {
       .catch((error) => {
         console.error("Error al obtener datos:", error);
         this.errored = true;
-      })
-      .finally(() => (this.loading = false));
+      });
 
     this.$http
       .get("/properties")
@@ -171,29 +175,31 @@ export default {
         this.infoprops = response.data.data;
         this.searchResults = response.data.data;
         this.prop = response.data.data;
+        this.success = response.data.data.length > 0 ? true : false;
+        this.loading = false;
       })
       .catch((error) => {
         console.error("Error al obtener datos:", error);
         this.errored = true;
-      })
-      .finally(() => (this.loading = false));
+        this.success = false;
+      });
   },
   methods: {
     regresarVista1() {
-      this.vistaActual = "vista1"; // Cambiar a la vista 1
+      this.vistaActual = "vista1";
     },
     abrirNuevaVista(property) {
       this.vistaActual = "vista2";
       this.prop = property;
     },
     search() {
+      this.success = false;
+      this.loading = true;
       if (
         this.selected_category.length > 0 ||
         this.selected_service.length > 0 ||
         this.searchTerm.length > 0
       ) {
-        this.loading = true;
-
         this.$http
           .get("/properties", {
             params: {
@@ -205,12 +211,14 @@ export default {
           .then((response) => {
             this.infoprops = response.data.data;
             this.searchResults = response.data.data;
+            this.success = response.data.data.length > 0 ? true : false;
+            this.loading = false;
           })
           .catch((error) => {
             console.error("Error al obtener datos:", error);
             this.errored = true;
-          })
-          .finally(() => (this.loading = false));
+            this.success = false;
+          });
       }
     },
   },
@@ -225,16 +233,12 @@ export default {
 };
 </script>
 
-<!-- Estilos del Componente -->
 <style>
 #place_input {
-  border-radius: 30px;
-  border: 1px solid black;
+  border-radius: 40px;
+  border: 2px solid black;
   width: 100%;
   height: 40px;
-  padding: 15px;
-}
-#search {
-  display: flex;
+  padding: 22px;
 }
 </style>
