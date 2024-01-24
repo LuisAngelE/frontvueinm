@@ -4,10 +4,7 @@ import App from "./App.vue";
 import axios from "axios";
 Vue.prototype.$http = axios.create({
   // Produccion
-  baseURL: "https://api.mibien.mx/api",
-
-  // Test
-  //baseURL: "https://testapi.mibien.mx/api",
+  baseURL: "https://api.yocomparto.com.mx/api",
 
   // Local
   //baseURL: "http://127.0.0.1:8000/api",

@@ -153,29 +153,8 @@
               {{ property.details.size_total }}M²
             </md-chip>
           </span>
-
-          <!-- <div class="row justify-content-center">
-            <div class="col-md-2 text-center">
-              <a href="https://testadmin.mibien.mx/iniciar-sesion">
-                <md-button class="md-primary" id="md-button"
-                  >Iniciar sesión</md-button
-                >
-              </a>
-            </div>
-
-            <div class="col-md-2 text-center">
-              <a href="https://testadmin.mibien.mx/registrarme">
-                <md-button class="md-primary" id="md-button"
-                  >Regístrate</md-button
-                >
-              </a>
-            </div>
-          </div> -->
-          <br />
           <div class="row justify-content-center">
-             <!--<div class="col-md-4 text-center">
-              <VisitComponent :property="property.id" />
-            </div> -->
+            
 
             <div class="col-md-4 text-center">
               <md-button
