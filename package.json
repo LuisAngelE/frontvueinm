@@ -16,6 +16,7 @@
     "core-js": "^3.8.3",
     "npm-watch": "^0.11.0",
     "sweetalert2": "^11.7.31",
+    "update": "^0.7.4",
     "v-viewer": "^1.6.4",
     "vue": "^2.7.14",
     "vue-google-autocomplete": "^1.1.4",

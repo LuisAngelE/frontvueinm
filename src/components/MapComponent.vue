@@ -183,15 +183,13 @@ export default {
               </div>
               <div style="color: black;">
                 <h6>
-                  <md-chip md-static>
-                    <i
-                      class="fa fa-user"
-                      aria-hidden="true"
-                      style="color: rgb(255, 165, 0)"
-                    ></i>
-                    Propietario:
-                    ${item.owner.name}
-                  </md-chip>
+                  <i
+                    class="fa fa-user"
+                    aria-hidden="true"
+                    style="color: rgb(255, 165, 0)"
+                  ></i>
+                  Propietario:
+                  ${item.owner.name}
                 </h6>
               </div>
             `,

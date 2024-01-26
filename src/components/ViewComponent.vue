@@ -26,37 +26,42 @@
               </md-tab> -->
 
               <md-tab id="tab2" md-label="Galería">
-                <div
-                  v-bind:id="'c' + property.id"
-                  data-bs-ride="carousel"
+                <b-carousel
+                  :id="'carousel' + property.id"
                   v-viewer
+                  :interval="2000"
+                  controls
+                  indicators
+                  background="#ababab"
+                  style="text-shadow: 1px 1px 2px #ffb020"
                 >
-                  <b-carousel
-                    :id="'carousel-' + property.id"
-                    :interval="0"
-                    controls
+                  <b-carousel-slide
+                    v-for="(image, index) in property.images"
+                    :key="index"
                   >
-                    <b-carousel-slide
-                      v-for="(image, index) in property.images"
-                      :key="index"
-                      :img-src="image.url"
-                      :caption="image.caption"
-                    ></b-carousel-slide>
-                  </b-carousel>
-                </div>
+                    <template #img>
+                      <img
+                        class="d-block img-fluid w-100"
+                        style="width: 100%; height: 80vh"
+                        :src="image.url"
+                        alt="image slot"
+                      />
+                    </template>
+                  </b-carousel-slide>
+                </b-carousel>
               </md-tab>
 
               <md-tab id="tab3" md-label="Ubicación">
                 <iframe
                   :srcdoc="property.address.iframe"
-                  style="width: 100vh; height: 60vh"
+                  style="width: 100%; height: 80vh"
                 ></iframe>
               </md-tab>
 
               <md-tab id="tab4" md-label="Vista de Calle">
                 <iframe
                   :src="streetViewUrl"
-                  style="width: 100vh; height: 60vh"
+                  style="width: 100%; height: 80vh"
                 ></iframe>
               </md-tab>
             </md-tabs>
@@ -154,8 +159,6 @@
             </md-chip>
           </span>
           <div class="row justify-content-center">
-            
-
             <div class="col-md-4 text-center">
               <md-button
                 @click="regresarVista1"
@@ -177,14 +180,11 @@
 </template>
 
 <script>
-
 export default {
   props: {
     property: Object,
   },
-  components: {
-
-  },
+  components: {},
   methods: {
     clickBtn() {
       window.location.href = "https://wa.me/7223682545";

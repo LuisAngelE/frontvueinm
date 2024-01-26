@@ -76,7 +76,7 @@
             </div>
           </div>
 
-          <div id="map" style="height: 70vh"></div>
+          <div id="map" style="height: 90vh"></div>
         </div>
       </div>
 

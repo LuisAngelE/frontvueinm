@@ -7,22 +7,32 @@
     <div class="md-layout md-content md-scrollbar">
       <div v-for="prop in theprop" :key="prop.id">
         <md-card>
-          <div
-            v-bind:id="'c' + prop.id"
-            data-bs-ride="carousel"
-            style="margin: 5"
-            v-viewer
-          >
-            <b-carousel :id="'carousel-' + prop.id" :interval="3000" controls>
+          <div class="slide-container">
+            <b-carousel
+              :id="'carousel' + prop.id"
+              v-viewer
+              :interval="2000"
+              controls
+              indicators
+              background="#ababab"
+              style="text-shadow: 1px 1px 2px #ffb020"
+            >
               <b-carousel-slide
                 v-for="(image, index) in prop.images"
                 :key="index"
-                :img-src="image.url"
-                :caption="image.caption"
-                style="width: 100%; height: 180px"
-              ></b-carousel-slide>
+              >
+                <template #img>
+                  <img
+                    class="d-block img-fluid w-100"
+                    style="width: 100%; height: 250px"
+                    :src="image.url"
+                    alt="image slot"
+                  />
+                </template>
+              </b-carousel-slide>
             </b-carousel>
           </div>
+          
           <div class="text-center">
             <span class="md-subheading">
               <b style="color: #ffb020">
@@ -101,8 +111,6 @@
                 @click="abrirNuevaVista(prop)"
                 style="background-color: #ffb020; color: white"
               >
-                <!-- <i class="fa fa-plus" aria-hidden="true"></i> -->
-
                 Más Detalles
               </md-button>
               <VisitComponent :property="prop.id" />
@@ -181,7 +189,7 @@ export default {
 <style>
 .md-content {
   max-width: 100vh;
-  max-height: 90vh;
+  max-height: 100vh;
   overflow: auto;
   display: flex;
   align-items: center;
@@ -190,7 +198,7 @@ export default {
 
 .md-card {
   width: 300px;
-  height: 500px;
+  height: 600px;
   margin: 4px;
   display: inline-block;
   vertical-align: top;
@@ -201,5 +209,10 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.slide-container {
+  width: 300px;
+  margin: 0 auto;
 }
 </style>
