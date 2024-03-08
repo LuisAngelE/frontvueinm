@@ -11,7 +11,9 @@
             <md-card-header>
               <md-card-header-text>
                 <h3 style="color: #ffb020" class="md-title text-center">
-                  {{ property.name }}
+                  <b>
+                    {{ property.name }}
+                  </b>
                 </h3>
               </md-card-header-text>
             </md-card-header>
@@ -29,7 +31,7 @@
                 <b-carousel
                   :id="'carousel' + property.id"
                   v-viewer
-                  :interval="2000"
+                  :interval="0"
                   controls
                   indicators
                   background="#ababab"
@@ -71,93 +73,153 @@
 
       <div class="md-layout-item lg-layout-item">
         <b-card id="card" no-body>
-          <h3 id="text">Información...</h3>
-
-          <span class="md-title text-center" style="color: #ffb020"
-            >Dirección:</span
-          >
-          <span class="md-subheading">
-            <div class="text-center">
-              <b>Calle:</b> {{ property.address.street_name }}
-            </div>
-            <div class="text-center">
-              <b>Colonia:</b> {{ property.address.colony }}
-            </div>
-            <div class="text-center">
-              <b>Codigo Postal:</b> {{ property.address.postal_code }}
-            </div>
-          </span>
           <br />
 
-          <span class="md-title text-center" style="color: #ffb020"
-            >Descripción:
-          </span>
-          <span class="md-subheading">
-            <div class="text-center">
-              <b>{{ property.description }}</b>
-            </div>
-          </span>
+          <h4 class="text-center" style="color: #ffb020">
+            <b> Detalles generales: </b>
+          </h4>
+          <h6 class="text-center">
+            <b>Descripción:</b> <br />
+            {{ property.description }}
+          </h6>
+
           <br />
 
-          <span class="md-title text-center" style="color: #ffb020"
-            >Precios:
-          </span>
-          <span class="md-subheading">
-            <div class="text-center">
-              <b>Tipo de operación:</b> {{ property.rules[0].name }}
-            </div>
-            <div class="text-center">
-              <b>Precio de {{ property.rules[0].name }}:</b>
-              {{ formatPrice(property.rules[0].detail.final_price) }}MXN
-            </div>
-          </span>
+          <h4 class="text-center" style="color: #ffb020">
+            <b>Precios:</b>
+          </h4>
+          <h6 class="text-center" style="color: black">
+            <b>Tipo de operación:</b> {{ property.rules[0].name }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Precio de: {{ property.rules[0].name }} </b>
+            {{ formatPrice(property.rules[0].detail.final_price) }} MXN
+          </h6>
+
           <br />
 
-          <span class="md-title text-center" style="color: #ffb020"
-            >Amenidades:</span
-          >
+          <h4 class="text-center" style="color: #ffb020">
+            <b>Amenidades:</b>
+          </h4>
           <span class="md-subheading text-center">
             <md-chip md-disabled>
               <i class="fa fa-home" aria-hidden="true" id="icons"></i>
-              Años antiguedad:
-              {{ property.details.age }}
+              <b>
+                Años antiguedad:
+                {{ property.details.age }}
+              </b>
             </md-chip>
-
             <md-chip md-disabled>
               <i class="fa fa-bed" aria-hidden="true" id="icons"></i>
-              Habitaciones: {{ property.details.rooms }}
+              <b> Habitaciones: {{ property.details.rooms }} </b>
             </md-chip>
-
             <md-chip md-disabled>
               <i class="fa fa-car" aria-hidden="true" id="icons"></i>
-              {{
-                property.details.parking === 1
-                  ? `Estacionamiento: Si`
-                  : `Estacionamiento: No`
-              }}
+              <b>
+                {{
+                  property.details.parking === 1
+                    ? `Estacionamiento: Si`
+                    : `Estacionamiento: No`
+                }}
+              </b>
             </md-chip>
-
             <md-chip md-disabled>
               <i class="fa fa-times" aria-hidden="true" id="icons"></i>
-
-              {{
-                property.details.remodel === 1
-                  ? "Siendo remodelado"
-                  : "Sin remodelación"
-              }}
+              <b>
+                {{
+                  property.details.remodel === 1
+                    ? "Siendo remodelado"
+                    : "Sin remodelación"
+                }}
+              </b>
             </md-chip>
-
             <md-chip md-disabled>
               <i class="fa fa-binoculars" aria-hidden="true" id="icons"></i>
-
-              Baños: {{ property.details.bathroom }}
+              <b> Baños: {{ property.details.bathroom }} </b>
             </md-chip>
-
+            <md-chip md-disabled>
+              <i class="fa fa-binoculars" aria-hidden="true" id="icons"></i>
+              <b> Medios Baños: {{ property.details.half_bath }} </b>
+            </md-chip>
             <md-chip md-disabled>
               <i class="fa fa-square-o" aria-hidden="true" id="icons"> </i>
-              {{ property.details.size_total }}M²
+              <b>Metros Totales: {{ property.details.size_total }}M² </b>
+            </md-chip>
+            <md-chip md-disabled>
+              <i class="fa fa-square-o" aria-hidden="true" id="icons"> </i>
+              <b>Metros Construidos: {{ property.details.size }}M</b>
             </md-chip>
           </span>
+
+          <br />
+
+          <h4 class="text-center" style="color: #ffb020">
+            <b>Ubicación:</b>
+          </h4>
+          <h6 class="text-center" style="color: black">
+            <b>Calle:</b> {{ property.address.street_name }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Colonia:</b> {{ property.address.colony }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Codigo Postal:</b> {{ property.address.postal_code }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Estado:</b> {{ property.address.state.name }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Municipio:</b> {{ property.address.municipality.name }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>No.Ext:</b> {{ property.address.number_building }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>No.Int:</b> {{ property.address.number_int }}
+          </h6>
+
+          <br />
+
+          <h4 class="text-center" style="color: #ffb020">
+            <b>Contacto:</b>
+          </h4>
+          <h6 class="text-center" style="color: black">
+            <b>Nombre:</b> {{ property.owner.name }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Correo Electronico:</b> {{ property.owner.email }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Numero de Telefono:</b> {{ property.owner.phone_number }}
+          </h6>
+          <h6 class="text-center" style="color: black">
+            <b>Apellido:</b> {{ property.owner.last_name }}
+          </h6>
+
+          <br />
+
+          <div
+            v-if="
+              property.aditional_properties.some((aditional) => aditional.name)
+            "
+          >
+            <h4 class="text-center" style="color: #ffb020">
+              <b>Servicios agregados de la propiedad:</b>
+            </h4>
+            <div
+              v-for="(aditional, index) in property.aditional_properties"
+              :key="index"
+            >
+              <h6
+                class="text-center"
+                style="color: black"
+                v-if="aditional.name"
+              >
+                <b>{{ aditional.name }}</b>
+              </h6>
+            </div>
+          </div>
+
           <div class="row justify-content-center">
             <div class="col-md-4 text-center">
               <md-button
