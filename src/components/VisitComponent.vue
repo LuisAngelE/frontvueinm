@@ -19,8 +19,13 @@
         <md-content class="md-scrollbar">
           <md-tab>
             <md-field>
-              <label>Nombre Completo:</label>
+              <label>Nombre(s):</label>
               <md-input v-model="name" type="text" md-autogrow></md-input>
+            </md-field>
+
+            <md-field>
+              <label>Apellido(s):</label>
+              <md-input v-model="last_name" type="last_name" md-autogrow></md-input>
             </md-field>
 
             <md-field>
@@ -33,13 +38,13 @@
               <md-input v-model="email" type="email" md-autogrow></md-input>
             </md-field>
 
-            <md-field>
+            <!-- <md-field>
               <md-input
                 v-model="datetime"
                 type="datetime-local"
                 md-autogrow
               ></md-input>
-            </md-field>
+            </md-field> -->
 
             <md-field>
               <label>Mensaje:</label>
@@ -82,6 +87,7 @@ export default {
     return {
       showDialog: false,
       name: null,
+      last_name: null,
       message: null,
       datetime: null,
       phone: null,
@@ -98,6 +104,15 @@ export default {
           timer: 4000,
           title: "Oops...",
           text: "Debes agregar el nombre!",
+          icon: "error",
+        });
+      }
+      if (!this.last_name) {
+        return Swal.fire({
+          showConfirmButton: false,
+          timer: 4000,
+          title: "Oops...",
+          text: "Debes agregar el apellido!",
           icon: "error",
         });
       }
@@ -137,15 +152,15 @@ export default {
           icon: "error",
         });
       }
-      if (!this.datetime) {
-        return Swal.fire({
-          showConfirmButton: false,
-          timer: 3000,
-          title: "Oops..",
-          text: "Debes agregar la fecha de tu cita",
-          icon: "error",
-        });
-      }
+      // if (!this.datetime) {
+      //   return Swal.fire({
+      //     showConfirmButton: false,
+      //     timer: 3000,
+      //     title: "Oops..",
+      //     text: "Debes agregar la fecha de tu cita",
+      //     icon: "error",
+      //   });
+      // }
       if (!this.message) {
         return Swal.fire({
           showConfirmButton: false,
@@ -158,6 +173,7 @@ export default {
       this.$http
         .post("/property/book", {
           name: this.name,
+          last_name: this.last_name,
           message: this.message,
           datetime: this.datetime,
           phone: this.phone,
@@ -172,6 +188,7 @@ export default {
           }).then((result) => {
             if (result.value) {
               this.name = "";
+              this.last_name = "";
               this.message = "";
               this.datetime = "";
               this.phone = "";
