@@ -25,7 +25,11 @@
 
             <md-field>
               <label>Apellido(s):</label>
-              <md-input v-model="last_name" type="last_name" md-autogrow></md-input>
+              <md-input
+                v-model="last_name"
+                type="last_name"
+                md-autogrow
+              ></md-input>
             </md-field>
 
             <md-field>
@@ -37,14 +41,6 @@
               <label>Correo Electrónico:</label>
               <md-input v-model="email" type="email" md-autogrow></md-input>
             </md-field>
-
-            <!-- <md-field>
-              <md-input
-                v-model="datetime"
-                type="datetime-local"
-                md-autogrow
-              ></md-input>
-            </md-field> -->
 
             <md-field>
               <label>Mensaje:</label>
@@ -89,7 +85,6 @@ export default {
       name: null,
       last_name: null,
       message: null,
-      datetime: null,
       phone: null,
       email: null,
       property_id: this.property,
@@ -152,15 +147,6 @@ export default {
           icon: "error",
         });
       }
-      // if (!this.datetime) {
-      //   return Swal.fire({
-      //     showConfirmButton: false,
-      //     timer: 3000,
-      //     title: "Oops..",
-      //     text: "Debes agregar la fecha de tu cita",
-      //     icon: "error",
-      //   });
-      // }
       if (!this.message) {
         return Swal.fire({
           showConfirmButton: false,
@@ -175,7 +161,6 @@ export default {
           name: this.name,
           last_name: this.last_name,
           message: this.message,
-          datetime: this.datetime,
           phone: this.phone,
           email: this.email,
           property_id: this.property_id,
@@ -190,7 +175,6 @@ export default {
               this.name = "";
               this.last_name = "";
               this.message = "";
-              this.datetime = "";
               this.phone = "";
               this.email = "";
               window.location.reload();
