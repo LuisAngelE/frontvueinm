@@ -32,7 +32,7 @@
               </b-carousel-slide>
             </b-carousel>
           </div>
-          
+
           <div class="text-center">
             <span class="md-subheading">
               <b style="color: #ffb020">
@@ -109,16 +109,16 @@
             <div class="button-container">
               <md-button
                 @click="abrirNuevaVista(prop)"
-                style="background-color: #ffb020; color: white"
+                style="background-color: #e99b00; color: black"
               >
                 Más Detalles
               </md-button>
-              <VisitComponent :property="prop.id" />
+              <BookComponent :property="prop.id" />
             </div>
 
             <div class="button-container">
               <a :href="'https://wa.me/' + prop.owner.phone_number">
-                <md-button style="background-color: #49c95a; color: white">
+                <md-button style="background-color: #49c95a; color: black">
                   <i class="fa fa-whatsapp" aria-hidden="true"></i>
                   Whatsapp
                 </md-button>
@@ -155,7 +155,7 @@
 </template>
 
 <script>
-import VisitComponent from "../components/VisitComponent.vue";
+import BookComponent from "../components/BookComponent.vue";
 
 export default {
   name: "ListProperties",
@@ -165,7 +165,7 @@ export default {
     };
   },
   components: {
-    VisitComponent,
+    BookComponent,
   },
   props: {
     theprop: null,

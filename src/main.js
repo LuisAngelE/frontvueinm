@@ -4,10 +4,10 @@ import App from "./App.vue";
 import axios from "axios";
 Vue.prototype.$http = axios.create({
   // Produccion
-  //baseURL: "https://api.yocomparto.com.mx/api",
+  baseURL: "https://api.yocomparto.com.mx/api",
 
   // Local
-  baseURL: "http://127.0.0.1:8000/api",
+  //baseURL: "http://127.0.0.1:8000/api",
 });
 
 import Swal from "sweetalert2";

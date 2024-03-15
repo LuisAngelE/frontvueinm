@@ -73,7 +73,7 @@ export default {
       }
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: argCoords || this.argCoords,
-        zoom: 13,
+        zoom: 15,
       });
       const iconUser =
         "https://cdn.iconscout.com/icon/premium/png-512-thumb/user-location-1890435-1600861.png?f=webp&w=256";
