@@ -23,7 +23,7 @@
                   <label>Apellido(s):</label>
                   <md-input
                     v-model="last_name"
-                    type="last_name"
+                    type="text"
                     md-autogrow
                   ></md-input>
                 </md-field>
@@ -32,7 +32,7 @@
             <p>
               <md-field>
                 <label>Teléfono:</label>
-                <md-input v-model="phone" type="tel" md-autogrow></md-input>
+                <md-input v-model="phone" type="number" md-autogrow></md-input>
               </md-field>
             </p>
             <p>
@@ -44,7 +44,7 @@
             <p>
               <md-field>
                 <label>Deja tu Mensaje:</label>
-                <md-textarea v-model="message"></md-textarea>
+                <md-textarea v-model="message" type="text"></md-textarea>
               </md-field>
             </p>
           </md-tab>
@@ -84,14 +84,14 @@ export default {
       showDialog: false,
       name: null,
       last_name: null,
-      message: null,
+      message: "¡Hola! Estoy interesado en su propiedad: " + this.property.name,
       phone: null,
       email: null,
-      property_id: this.property,
+      property_id: this.property.id,
     };
   },
   props: {
-    property: null,
+    property: {},
   },
   methods: {
     validateForm: function (e) {
@@ -208,9 +208,3 @@ export default {
   },
 };
 </script>
-
-<style lang="scss" scoped>
-.md-dialog >>> .md-dialog-container {
-  max-width: 768px;
-}
-</style>

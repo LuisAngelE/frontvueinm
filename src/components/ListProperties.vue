@@ -113,7 +113,7 @@
               >
                 Más Detalles
               </md-button>
-              <BookComponent :property="prop.id" />
+              <BookComponent :property="prop" />
             </div>
 
             <div class="button-container">

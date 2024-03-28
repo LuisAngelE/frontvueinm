@@ -219,18 +219,29 @@
               </h6>
             </div>
           </div>
+          <div class="row justify-content-center">
+            <div class="col-md-4 text-center">
+              <BookComponent :property="property" />
+            </div>
+          </div>
+
+          <div class="row justify-content-center">
+            <div class="col-md-4 text-center">
+              <md-button
+                @click="downloadPDF"
+                style="background-color: #ffb020; color: black"
+              >
+                Descargar Ficha Técnica
+              </md-button>
+            </div>
+          </div>
 
           <div class="row justify-content-center">
             <div class="col-md-4 text-center">
               <md-button
                 @click="regresarVista1"
-                style="background-color: #ffb020; color: white"
+                style="background-color: #0069d9; color: white"
               >
-                <i
-                  class="fa fa-undo"
-                  aria-hidden="true"
-                  style="color: white"
-                ></i>
                 Regresar
               </md-button>
             </div>
@@ -242,12 +253,45 @@
 </template>
 
 <script>
+import Swal from "sweetalert2";
+import BookComponent from "../components/BookComponent.vue";
+
 export default {
   props: {
     property: Object,
   },
-  components: {},
+  components: {
+    BookComponent,
+  },
   methods: {
+    downloadPDF() {
+      const propertyId = this.property.id;
+      this.$http
+        .get(`/generatePDF/${propertyId}`, { responseType: "blob" })
+        .then((response) => {
+          const url = window.URL.createObjectURL(new Blob([response.data]));
+          const link = document.createElement("a");
+          link.href = url;
+          link.setAttribute("download", "ficha_tecnica.pdf");
+          document.body.appendChild(link);
+          link.click();
+          Swal.fire({
+            title: "¡Descarga Completa!",
+            text: "La ficha técnica se ha descargado exitosamente.",
+            icon: "success",
+            confirmButtonText: "Aceptar",
+          });
+        })
+        .catch((error) => {
+          console.error("Error al generar PDF:", error);
+          Swal.fire({
+            title: "Error",
+            text: "Hubo un problema al generar la ficha técnica. Por favor, inténtalo de nuevo.",
+            icon: "error",
+            confirmButtonText: "Aceptar",
+          });
+        });
+    },
     clickBtn() {
       window.location.href = "https://wa.me/7223682545";
     },
