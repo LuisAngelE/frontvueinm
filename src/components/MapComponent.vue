@@ -76,13 +76,13 @@ export default {
         zoom: 15,
       });
       const iconUser =
-        "https://cdn.iconscout.com/icon/premium/png-512-thumb/user-location-1890435-1600861.png?f=webp&w=256";
+        "https://yocomparto.com.mx/wp-content/uploads/2024/05/icons8-ubicacion-del-usuario-100.png";
       const marker = new google.maps.Marker({
         position: argCoords || this.argCoords,
         map: this.map,
         icon: {
           url: iconUser,
-          scaledSize: new google.maps.Size(40, 40),
+          scaledSize: new google.maps.Size(50, 50),
         },
         title: "Mi Ubicación Actual",
       });
@@ -118,14 +118,14 @@ export default {
           const lat = parseFloat(matches[2]);
           const lng = parseFloat(matches[1]);
           const iconURL =
-            "https://icones.pro/wp-content/uploads/2021/02/icone-de-la-maison-orange.png";
+            "https://yocomparto.com.mx/wp-content/uploads/2024/02/logo-e1715360747180.png";
 
           const marker = new google.maps.Marker({
             position: { lat, lng },
             map: this.map,
             icon: {
               url: iconURL,
-              scaledSize: new google.maps.Size(35, 35),
+              scaledSize: new google.maps.Size(50, 50),
             },
             title: item.name,
           });

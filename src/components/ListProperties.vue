@@ -11,7 +11,7 @@
             <b-carousel
               :id="'carousel' + prop.id"
               v-viewer
-              :interval="2000"
+              :interval="0"
               controls
               indicators
               background="#ababab"
@@ -109,7 +109,7 @@
             <div class="button-container">
               <md-button
                 @click="abrirNuevaVista(prop)"
-                style="background-color: #e99b00; color: black"
+                style="background-color: #ffb734; color: black"
               >
                 Más Detalles
               </md-button>
@@ -134,8 +134,7 @@
           <button
             type="button"
             class="btn btn-outline-warning me-md-4"
-            disabled
-            style="color: #ffb020"
+            style="background-color: #ffb734; color: black"
           >
             Iniciar sesión
           </button>
@@ -144,7 +143,7 @@
           <button
             type="button"
             class="btn"
-            style="background-color: #ffb020; color: white"
+            style="background-color: #ffb020; color: black"
           >
             Crear Cuenta
           </button>
@@ -199,7 +198,7 @@ export default {
 .md-card {
   width: 300px;
   height: 600px;
-  margin: 4px;
+  margin: 10px;
   display: inline-block;
   vertical-align: top;
   border-radius: 10%;

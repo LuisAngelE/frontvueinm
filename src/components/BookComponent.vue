@@ -1,8 +1,9 @@
 <template>
   <div>
     <md-dialog :md-active.sync="showDialog">
-      <md-dialog-title class="text-center" style="color: #e99b00"
-        >Pronto te contactaremos para coordinar tu visita...
+      <md-dialog-title class="text-center" style="color: #e99b00">
+        Déjanos tus datos de contacto <br />
+        Un agente te contactará pronto. . .
       </md-dialog-title>
       <form @submit.prevent="validateForm">
         <md-tabs md-dynamic-height>
@@ -52,14 +53,14 @@
 
         <md-dialog-actions>
           <md-button
-            style="background-color: #ff0000; color: white"
+            style="background-color: #ff0000; color: black"
             @click="showDialog = false"
           >
             Cancelar
           </md-button>
           <md-button
             type="submit"
-            style="background-color: #ffb734; color: white"
+            style="background-color: #ffb734; color: black"
           >
             Enviar
           </md-button>
@@ -68,9 +69,9 @@
     </md-dialog>
 
     <md-button
-      style="background-color: #8ed5e1; color: black"
+      style="background-color: #ffb734; color: black"
       @click="showDialog = true"
-      >Agenda una Visita</md-button
+      >Me Interesa</md-button
     >
   </div>
 </template>
@@ -84,7 +85,10 @@ export default {
       showDialog: false,
       name: null,
       last_name: null,
-      message: "¡Hola! Estoy interesado en su propiedad: " + this.property.name,
+      message:
+        "¡Hola! Estoy interesado en su propiedad: " +
+        this.property.name +
+        this.property.id,
       phone: null,
       email: null,
       property_id: this.property.id,
@@ -171,8 +175,8 @@ export default {
         .then(() => {
           Swal.fire({
             icon: "success",
-            title: "Bien hecho",
-            text: "¡Tu cita se ha registrado con éxito! Muy Pronto nos pondremos en contacto contigo",
+            title: "Hemos recibido tus datos.",
+            text: "¡Pronto te contactará un agente!",
           }).then((result) => {
             if (result.value) {
               this.name = "";

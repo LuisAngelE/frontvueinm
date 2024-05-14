@@ -229,7 +229,7 @@
             <div class="col-md-4 text-center">
               <md-button
                 @click="downloadPDF"
-                style="background-color: #ffb020; color: black"
+                style="background-color: #ffb734; color: black"
               >
                 Descargar Ficha Técnica
               </md-button>
@@ -240,7 +240,7 @@
             <div class="col-md-4 text-center">
               <md-button
                 @click="regresarVista1"
-                style="background-color: #0069d9; color: white"
+                style="background-color: #ffb734; color: black"
               >
                 Regresar
               </md-button>
