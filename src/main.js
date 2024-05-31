@@ -6,6 +6,9 @@ Vue.prototype.$http = axios.create({
   // Produccion
   baseURL: "https://api.yocomparto.com.mx/api",
 
+  // Test
+  //baseURL: "https://testapi.yocomparto.com.mx/api",
+
   // Local
   //baseURL: "http://127.0.0.1:8000/api",
 });

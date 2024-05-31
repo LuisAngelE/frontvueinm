@@ -34,7 +34,7 @@
           </div>
 
           <div class="text-center">
-            <span class="md-subheading">
+            <span class="md-subheading truncate">
               <b style="color: #ffb020">
                 {{ prop.name }}
               </b>
@@ -42,7 +42,7 @@
           </div>
 
           <div style="margin-left: 20px">
-            <span class="md-subheading">
+            <span class="md-subheading truncateAddress">
               <i
                 class="fa fa-map-marker"
                 aria-hidden="true"
@@ -197,7 +197,7 @@ export default {
 
 .md-card {
   width: 300px;
-  height: 600px;
+  height: 570px;
   margin: 10px;
   display: inline-block;
   vertical-align: top;
@@ -213,5 +213,22 @@ export default {
 .slide-container {
   width: 300px;
   margin: 0 auto;
+}
+
+.truncate {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #ffb020;
+  text-overflow: ellipsis;
+}
+
+.truncateAddress {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 </style>

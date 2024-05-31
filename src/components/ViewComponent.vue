@@ -198,13 +198,33 @@
 
           <br />
 
+          <div v-if="property && property.user_inm">
+            <h4 class="text-center" style="color: #ffb020">
+              <b>Asesor:</b>
+            </h4>
+            <h6 class="text-center" style="color: black">
+              <b>Nombre:</b> {{ property.user_inm.name }}
+            </h6>
+            <h6 class="text-center" style="color: black">
+              <b>Correo Electronico:</b> {{ property.user_inm.email }}
+            </h6>
+            <h6 class="text-center" style="color: black">
+              <b>Numero de Telefono:</b> {{ property.user_inm.phone_number }}
+            </h6>
+            <h6 class="text-center" style="color: black">
+              <b>Apellido:</b> {{ property.user_inm.last_name }}
+            </h6>
+          </div>
+
+          <br />
+
           <div
             v-if="
               property.aditional_properties.some((aditional) => aditional.name)
             "
           >
             <h4 class="text-center" style="color: #ffb020">
-              <b>Servicios agregados de la propiedad:</b>
+              <b> Servicios agregados de la propiedad:</b>
             </h4>
             <div
               v-for="(aditional, index) in property.aditional_properties"
