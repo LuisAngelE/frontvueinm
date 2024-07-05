@@ -202,7 +202,7 @@ export default {
           } else {
             Swal.fire({
               title: "Error",
-              text: "Hubo un problema al procesar la solicitud.",
+              text: error.response.data.error,
               icon: "error",
             });
           }
