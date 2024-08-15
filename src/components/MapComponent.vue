@@ -18,7 +18,7 @@ export default {
       marker: null,
       iframes: null,
       autocomplete: null,
-      argCoords: { lat: 19.276001, lng: -99.6605781 },
+      argCoords: { lat: 19.2877842, lng: -99.6627977 },
     };
   },
   props: {
@@ -71,30 +71,73 @@ export default {
         }, 100);
         return;
       }
+      const mapStyles = [
+        {
+          featureType: "all",
+          elementType: "geometry",
+          stylers: [{ color: "#F4F4F4" }], // Fondo blanco suave
+        },
+        {
+          featureType: "road.highway",
+          elementType: "geometry",
+          stylers: [{ color: "#B0B0B0" }], // Calles principales gris suave
+        },
+        {
+          featureType: "road.arterial",
+          elementType: "geometry",
+          stylers: [{ color: "#D0D0D0" }], // Calles secundarias gris más claro
+        },
+        {
+          featureType: "water",
+          elementType: "geometry.fill",
+          stylers: [{ color: "#B3E5FC" }], // Áreas de agua azul suave
+        },
+        {
+          featureType: "landscape.natural",
+          elementType: "geometry",
+          stylers: [{ color: "#E0E0E0" }], // Áreas naturales gris claro
+        },
+        {
+          featureType: "poi.park",
+          elementType: "geometry.fill",
+          stylers: [{ color: "#C5E1A5" }], // Parques verde claro
+        },
+        {
+          featureType: "poi.business",
+          elementType: "all",
+          stylers: [{ visibility: "off" }], // Ocultar negocios
+        },
+        {
+          featureType: "road",
+          elementType: "labels.text.fill",
+          stylers: [{ color: "#212121" }], // Textos gris oscuro
+        },
+        {
+          featureType: "poi",
+          elementType: "labels.text.fill",
+          stylers: [{ color: "#E1A12E" }], // Puntos de interés en dorado
+        },
+      ];
+
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: argCoords || this.argCoords,
-        zoom: 15,
+        zoom: 14.8,
+        styles: mapStyles,
       });
-      const iconUser =
-        "https://yocomparto.com.mx/wp-content/uploads/2024/05/icons8-ubicacion-del-usuario-100.png";
+      const iconUser = "https://img.icons8.com/ios-filled/50/ffb300/marker.png";
+
       const marker = new google.maps.Marker({
         position: argCoords || this.argCoords,
         map: this.map,
         icon: {
           url: iconUser,
-          scaledSize: new google.maps.Size(50, 50),
+          scaledSize: new google.maps.Size(45, 45),
         },
         title: "Mi Ubicación Actual",
       });
 
       const infoWindow = new google.maps.InfoWindow({
-        content: `
-          <div style="color: black;">
-            <h6>
-              Mi Ubicación Actual
-            </h6>
-          </div>
-        `,
+        content: `<h6 style="color: black;">Mi Ubicación Actual</h6> <br>`,
       });
 
       marker.addListener("click", () => {
@@ -118,14 +161,14 @@ export default {
           const lat = parseFloat(matches[2]);
           const lng = parseFloat(matches[1]);
           const iconURL =
-            "https://yocomparto.com.mx/wp-content/uploads/2024/02/logo-e1715360747180.png";
+            "https://img.icons8.com/ios-filled/50/ffb300/home.png";
 
           const marker = new google.maps.Marker({
             position: { lat, lng },
             map: this.map,
             icon: {
               url: iconURL,
-              scaledSize: new google.maps.Size(50, 50),
+              scaledSize: new google.maps.Size(40, 40),
             },
             title: item.name,
           });
@@ -191,6 +234,7 @@ export default {
                   Propietario:
                   ${item.owner.name}
                 </h6>
+                <br>
               </div>
             `,
           });

@@ -14,7 +14,7 @@
             <input
               type="search"
               id="place_input"
-              placeholder="Buscar Zona"
+              placeholder="Buscar por Dirección"
               action="search?q="
             />
           </div>
