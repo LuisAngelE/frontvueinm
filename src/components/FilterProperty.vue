@@ -5,7 +5,7 @@
       href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
     />
     <div class="md-layout md-gutter">
-      <div class="col-md-6">
+      <div class="col-md-6" style="padding-left: 1.1%">
         <div
           class="md-layout-item lg-layout-item"
           v-if="vistaActual === 'vista1'"
@@ -20,14 +20,14 @@
           </div>
           <MapComponent :info="infoprops" />
 
-          <div class="md-layout md-gutter md-alignment-center">
+          <div class="md-layout md-gutter">
             <div
               class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
             >
               <md-field>
                 <label>Tipo de operación:</label>
                 <md-select v-model="selected_service" multiple>
-                  <b style="margin-left: 30px">Tipo:</b>
+                  <b style="margin-left: 30px">Tipo de operación:</b>
                   <hr />
                   <md-option
                     v-for="service in services"
@@ -47,7 +47,7 @@
               <md-field>
                 <label>Categorias:</label>
                 <md-select v-model="selected_category" multiple>
-                  <b style="margin-left: 30px">Tipo:</b>
+                  <b style="margin-left: 30px">Categorias:</b>
                   <hr />
                   <md-option
                     v-for="category in categories"
@@ -74,8 +74,48 @@
                 ></md-textarea>
               </md-field>
             </div>
+            <div
+              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+            >
+              <md-field>
+                <label>Estado:</label>
+                <md-select v-model="selected_state">
+                  <b style="margin-left: 30px">Estado:</b>
+                  <hr />
+                  <md-option
+                    v-for="state in states"
+                    :value="state.id"
+                    :key="state.id"
+                  >
+                    <span>
+                      {{ state.name }}
+                    </span>
+                  </md-option>
+                </md-select>
+              </md-field>
+            </div>
+            <div
+              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
+              v-if="selected_state"
+            >
+              <md-field>
+                <label>Municipio:</label>
+                <md-select v-model="selected_municipality">
+                  <b style="margin-left: 30px">Municipio:</b>
+                  <hr />
+                  <md-option
+                    v-for="municipality in municipalities"
+                    :value="municipality.id"
+                    :key="municipality.id"
+                  >
+                    <span>
+                      {{ municipality.name }}
+                    </span>
+                  </md-option>
+                </md-select>
+              </md-field>
+            </div>
           </div>
-
           <div id="map" style="height: 90vh"></div>
         </div>
       </div>
@@ -141,6 +181,10 @@ export default {
       categories: null,
       errored: false,
       country: null,
+      selected_state: "",
+      selected_municipality: "",
+      states: null,
+      municipalities: null,
     };
   },
   components: {
@@ -183,6 +227,8 @@ export default {
         this.errored = true;
         this.success = false;
       });
+
+    this.fetchStates();
   },
   methods: {
     regresarVista1() {
@@ -198,6 +244,8 @@ export default {
       if (
         this.selected_category.length > 0 ||
         this.selected_service.length > 0 ||
+        this.selected_state.length > 0 ||
+        this.selected_municipality.length > 0 ||
         this.searchTerm.length > 0
       ) {
         this.$http
@@ -206,6 +254,8 @@ export default {
               categorias: this.selected_category ?? undefined,
               tipos: this.selected_service ?? undefined,
               name: this.searchTerm ?? undefined,
+              state: this.selected_state ?? undefined,
+              municipality: this.selected_municipality ?? undefined,
             },
           })
           .then((response) => {
@@ -221,12 +271,39 @@ export default {
           });
       }
     },
+    fetchStates() {
+      this.$http
+        .get("/states")
+        .then((response) => {
+          this.states = response.data.data;
+        })
+        .catch((error) => {
+          console.error("Error al obtener estados:", error);
+        });
+    },
+    fetchMunicipalities(state_id) {
+      this.$http
+        .get(`/states/municipalities/${state_id}`)
+        .then((response) => {
+          this.municipalities = response.data.data;
+        })
+        .catch((error) => {
+          console.error("Error al obtener municipios:", error);
+        });
+    },
   },
   watch: {
     selected_category() {
       this.search();
     },
     selected_service() {
+      this.search();
+    },
+    selected_state(newStateId) {
+      this.fetchMunicipalities(newStateId);
+      this.search();
+    },
+    selected_municipality() {
       this.search();
     },
   },
