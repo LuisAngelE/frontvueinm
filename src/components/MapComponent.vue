@@ -16,6 +16,7 @@ export default {
     return {
       map: null,
       marker: null,
+      markers: [],
       iframes: null,
       autocomplete: null,
       argCoords: { lat: 19.2877842, lng: -99.6627977 },
@@ -154,7 +155,7 @@ export default {
     },
     datitos() {
       let currentInfoWindow = null;
-
+      this.clearMarkers();
       this.info.forEach((item) => {
         const matches = item.address.iframe.match(/!2d([\d.-]+)!3d([\d.-]+)/);
         if (matches && matches.length === 3) {
@@ -247,8 +248,13 @@ export default {
 
             currentInfoWindow = infoWindow;
           });
+          this.markers.push(marker);
         }
       });
+    },
+    clearMarkers() {
+      this.markers.forEach((marker) => marker.setMap(null));
+      this.markers = [];
     },
     initAutocomplete() {
       const input = document.getElementById("place_input");

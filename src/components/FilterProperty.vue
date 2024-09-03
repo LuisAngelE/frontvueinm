@@ -306,6 +306,9 @@ export default {
     selected_municipality() {
       this.search();
     },
+    searchResults(newResults) {
+      this.infoprops = newResults;
+    },
   },
 };
 </script>
