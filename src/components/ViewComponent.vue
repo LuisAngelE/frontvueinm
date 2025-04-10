@@ -1,9 +1,14 @@
+<!-- 
+  Componente Vue.js que muestra los detalles de una propiedad, incluyendo su descripción, precios, características y ubicación. 
+  - Incluye un carrusel de imágenes, vistas en 3D y ubicación mediante iframes.
+  - Muestra información como antigüedad, habitaciones, estacionamiento, remodelación, baños, y más en chips con iconos.
+  - Presenta detalles de la ubicación como calle, colonia, código postal, estado, municipio y números de edificio e interior.
+  - Permite descargar una ficha técnica en PDF de la propiedad y contactar al propietario a través de un botón que redirige a WhatsApp.
+  - Se integra con SweetAlert2 para mostrar alertas de éxito o error durante la descarga del PDF.
+ -->
 <template>
   <div>
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
-    />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
     <div class="md-layout md-gutter">
       <div class="md-layout-item lg-layout-item">
         <md-content class="md-scrollbar">
@@ -28,43 +33,23 @@
               </md-tab> -->
 
               <md-tab id="tab2" md-label="Galería">
-                <b-carousel
-                  :id="'carousel' + property.id"
-                  v-viewer
-                  :interval="0"
-                  controls
-                  indicators
-                  background="#ababab"
-                  style="text-shadow: 1px 1px 2px #ffb020"
-                >
-                  <b-carousel-slide
-                    v-for="(image, index) in property.images"
-                    :key="index"
-                  >
+                <b-carousel :id="'carousel' + property.id" v-viewer :interval="0" controls indicators
+                  background="#ababab" style="text-shadow: 1px 1px 2px #ffb020">
+                  <b-carousel-slide v-for="(image, index) in property.images" :key="index">
                     <template #img>
-                      <img
-                        class="d-block img-fluid w-100"
-                        style="width: 100%; height: 80vh"
-                        :src="image.url"
-                        alt="image slot"
-                      />
+                      <img class="d-block img-fluid w-100" style="width: 100%; height: 80vh" :src="image.url"
+                        alt="image slot" />
                     </template>
                   </b-carousel-slide>
                 </b-carousel>
               </md-tab>
 
               <md-tab id="tab3" md-label="Ubicación">
-                <iframe
-                  :srcdoc="property.address.iframe"
-                  style="width: 100%; height: 80vh"
-                ></iframe>
+                <iframe :srcdoc="property.address.iframe" style="width: 100%; height: 80vh"></iframe>
               </md-tab>
 
               <md-tab id="tab4" md-label="Vista de Calle">
-                <iframe
-                  :src="streetViewUrl"
-                  style="width: 100%; height: 80vh"
-                ></iframe>
+                <iframe :src="streetViewUrl" style="width: 100%; height: 80vh"></iframe>
               </md-tab>
             </md-tabs>
           </md-card>
@@ -218,23 +203,14 @@
 
           <br />
 
-          <div
-            v-if="
-              property.aditional_properties.some((aditional) => aditional.name)
-            "
-          >
+          <div v-if="
+            property.aditional_properties.some((aditional) => aditional.name)
+          ">
             <h4 class="text-center" style="color: #ffb020">
               <b> Servicios agregados de la propiedad:</b>
             </h4>
-            <div
-              v-for="(aditional, index) in property.aditional_properties"
-              :key="index"
-            >
-              <h6
-                class="text-center"
-                style="color: black"
-                v-if="aditional.name"
-              >
+            <div v-for="(aditional, index) in property.aditional_properties" :key="index">
+              <h6 class="text-center" style="color: black" v-if="aditional.name">
                 <b>{{ aditional.name }}</b>
               </h6>
             </div>
@@ -247,10 +223,7 @@
 
           <div class="row justify-content-center">
             <div class="col-md-4 text-center">
-              <md-button
-                @click="downloadPDF"
-                style="background-color: #ffb734; color: black"
-              >
+              <md-button @click="downloadPDF" style="background-color: #ffb734; color: black">
                 Descargar Ficha Técnica
               </md-button>
             </div>
@@ -258,10 +231,7 @@
 
           <div class="row justify-content-center">
             <div class="col-md-4 text-center">
-              <md-button
-                @click="regresarVista1"
-                style="background-color: #ffb734; color: black"
-              >
+              <md-button @click="regresarVista1" style="background-color: #ffb734; color: black">
                 Regresar
               </md-button>
             </div>
@@ -355,15 +325,18 @@ export default {
 #md-button {
   color: #ffb020;
 }
+
 #card {
   width: 100%;
   height: 100%;
   border-radius: 25px;
 }
+
 #text {
   color: #ffb020;
   padding: 20px;
 }
+
 #icons {
   color: #ffb020;
 }

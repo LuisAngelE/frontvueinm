@@ -1,33 +1,28 @@
+<!--
+Este componente Vue.js muestra una lista de propiedades inmobiliarias, cada una en una tarjeta (md-card). 
+Cada tarjeta incluye un carrusel de imágenes, detalles como nombre, dirección, precio, categoría, tamaño y propietario, 
+y botones para más detalles, contactar al propietario por WhatsApp y reservar.
+
+Los datos de las propiedades se pasan como una propiedad (`theprop`). Se utilizan componentes como `b-carousel` 
+para el carrusel y `md-chip` para mostrar información relevante de la propiedad.
+
+Métodos importantes:
+- `abrirNuevaVista`: Emite un evento para abrir más detalles de la propiedad.
+- `formatPrice`: Formatea el precio de la propiedad en formato de moneda mexicana.
+-->
 <template>
   <div>
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
-    />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
     <div class="md-layout md-content md-scrollbar">
       <div v-for="prop in theprop" :key="prop.id">
         <md-card>
           <div class="slide-container">
-            <b-carousel
-              :id="'carousel' + prop.id"
-              v-viewer
-              :interval="0"
-              controls
-              indicators
-              background="#ababab"
-              style="text-shadow: 1px 1px 2px #ffb020"
-            >
-              <b-carousel-slide
-                v-for="(image, index) in prop.images"
-                :key="index"
-              >
+            <b-carousel :id="'carousel' + prop.id" v-viewer :interval="0" controls indicators background="#ababab"
+              style="text-shadow: 1px 1px 2px #ffb020">
+              <b-carousel-slide v-for="(image, index) in prop.images" :key="index">
                 <template #img>
-                  <img
-                    class="d-block img-fluid w-100"
-                    style="width: 100%; height: 250px"
-                    :src="image.url"
-                    alt="image slot"
-                  />
+                  <img class="d-block img-fluid w-100" style="width: 100%; height: 250px" :src="image.url"
+                    alt="image slot" />
                 </template>
               </b-carousel-slide>
             </b-carousel>
@@ -43,62 +38,38 @@
 
           <div style="margin-left: 20px">
             <span class="md-subheading truncateAddress">
-              <i
-                class="fa fa-map-marker"
-                aria-hidden="true"
-                style="color: #ffb020"
-              ></i>
+              <i class="fa fa-map-marker" aria-hidden="true" style="color: #ffb020"></i>
               {{ prop.address.street_name }}
             </span>
 
             <div style="display: block; margin-bottom: 10px">
               <md-chip md-static>
-                <i
-                  class="fa fa-key"
-                  aria-hidden="true"
-                  style="color: #ffb020"
-                ></i>
+                <i class="fa fa-key" aria-hidden="true" style="color: #ffb020"></i>
 
                 {{ prop.rules[0].name }}
               </md-chip>
 
               <md-chip md-static>
-                <i
-                  class="fa fa-money"
-                  aria-hidden="true"
-                  style="color: #ffb020"
-                ></i>
+                <i class="fa fa-money" aria-hidden="true" style="color: #ffb020"></i>
                 {{ formatPrice(prop.rules[0].detail.final_price) }}MXN
               </md-chip>
             </div>
 
             <div style="display: block; margin-bottom: 10px">
               <md-chip md-static>
-                <i
-                  class="fa fa-home"
-                  aria-hidden="true"
-                  style="color: #ffb020"
-                ></i>
+                <i class="fa fa-home" aria-hidden="true" style="color: #ffb020"></i>
                 {{ prop.category.name }}
               </md-chip>
 
               <md-chip md-static>
-                <i
-                  class="fa fa-square-o"
-                  aria-hidden="true"
-                  style="color: #ffb020"
-                >
+                <i class="fa fa-square-o" aria-hidden="true" style="color: #ffb020">
                 </i>
                 {{ prop.details.size_total }}M²
               </md-chip>
             </div>
             <div>
               <md-chip md-static>
-                <i
-                  class="fa fa-user"
-                  aria-hidden="true"
-                  style="color: #ffb020"
-                ></i>
+                <i class="fa fa-user" aria-hidden="true" style="color: #ffb020"></i>
                 Propietario:
                 {{ prop.owner.name }}
               </md-chip>
@@ -107,10 +78,7 @@
           <br />
           <md-card-expand>
             <div class="button-container">
-              <md-button
-                @click="abrirNuevaVista(prop)"
-                style="background-color: #ffb734; color: black"
-              >
+              <md-button @click="abrirNuevaVista(prop)" style="background-color: #ffb734; color: black">
                 Más Detalles
               </md-button>
               <BookComponent :property="prop" />
@@ -131,20 +99,12 @@
     <div class="text-center">
       <div>
         <a href="https://admin.yocomparto.com.mx/iniciar-sesion">
-          <button
-            type="button"
-            class="btn btn-outline-warning me-md-4"
-            style="background-color: #ffb734; color: black"
-          >
+          <button type="button" class="btn btn-outline-warning me-md-4" style="background-color: #ffb734; color: black">
             Iniciar sesión
           </button>
         </a>
         <a href="https://admin.yocomparto.com.mx/registrarme">
-          <button
-            type="button"
-            class="btn"
-            style="background-color: #ffb020; color: black"
-          >
+          <button type="button" class="btn" style="background-color: #ffb020; color: black">
             Crear Cuenta
           </button>
         </a>

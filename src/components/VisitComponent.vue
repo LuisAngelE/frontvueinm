@@ -1,20 +1,19 @@
+<!--
+  Este componente muestra un formulario en un modal para agendar una visita a una propiedad. El formulario incluye 
+  campos para nombre, apellido, teléfono, correo electrónico y mensaje. Al enviar, se valida que los campos no estén vacíos 
+  y cumplan con los requisitos. Si todo es correcto, se envían los datos al servidor para registrar la cita. Si hay algún error 
+  en el proceso, se muestra un mensaje de error usando SweetAlert2.
+-->
 <template>
   <div>
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
-    />
-    <md-button
-      @click="showDialog = true"
-      style="background-color: #ae445a; color: white"
-    >
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
+    <md-button @click="showDialog = true" style="background-color: #ae445a; color: white">
       Agendar una visita
     </md-button>
     <md-dialog :md-active.sync="showDialog">
-      <md-dialog-title class="text-center" style="color: #ffb020"
-        >Datos de contacto<br />En breve nos pondremos en contacto contigo para
-        agendar tu visita</md-dialog-title
-      >
+      <md-dialog-title class="text-center" style="color: #ffb020">Datos de contacto<br />En breve nos pondremos en
+        contacto contigo para
+        agendar tu visita</md-dialog-title>
       <form @submit.prevent="validateForm">
         <md-content class="md-scrollbar">
           <md-tab>
@@ -25,11 +24,7 @@
 
             <md-field>
               <label>Apellido(s):</label>
-              <md-input
-                v-model="last_name"
-                type="last_name"
-                md-autogrow
-              ></md-input>
+              <md-input v-model="last_name" type="last_name" md-autogrow></md-input>
             </md-field>
 
             <md-field>
@@ -44,24 +39,14 @@
 
             <md-field>
               <label>Mensaje:</label>
-              <md-textarea
-                v-model="message"
-                type="text"
-                md-autogrow
-              ></md-textarea>
+              <md-textarea v-model="message" type="text" md-autogrow></md-textarea>
             </md-field>
 
             <div class="d-flex justify-content-center">
-              <md-button
-                style="background-color: #ff0000; color: white"
-                @click="showDialog = false"
-              >
+              <md-button style="background-color: #ff0000; color: white" @click="showDialog = false">
                 Cancelar
               </md-button>
-              <md-button
-                type="submit"
-                style="background-color: #ffb020; color: white"
-              >
+              <md-button type="submit" style="background-color: #ffb020; color: white">
                 Enviar
               </md-button>
             </div>

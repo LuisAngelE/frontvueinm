@@ -1,9 +1,13 @@
+<!-- 
+  Componente Vue.js llamado "MapComponent" que renderiza un mapa interactivo utilizando Google Maps. 
+  - Solicita permiso para obtener la ubicación actual del usuario y centra el mapa en esa posición.
+  - Muestra propiedades como marcadores en el mapa, con información detallada al hacer clic sobre ellos.
+  - Implementa un campo de búsqueda con autocompletado de ubicaciones usando la API de Google Places.
+  - El mapa tiene estilos personalizados para ajustar colores y visibilidad de elementos como carreteras y parques.
+ -->
 <template>
   <div>
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
-    />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
   </div>
 </template>
 

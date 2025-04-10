@@ -1,3 +1,16 @@
+<!-- 
+  Componente que permite a los usuarios enviar sus datos de contacto para ser contactados por un agente inmobiliario.
+
+  Funcionalidad:
+  - Muestra un formulario dentro de un cuadro de diálogo con campos para "Nombre", "Apellido", "Teléfono", "Correo Electrónico" y "Mensaje".
+  - Al enviar el formulario, se valida que todos los campos estén completos y correctos.
+  - Si la validación es exitosa, se envían los datos al servidor, y si ocurre un error, se muestra una alerta con el mensaje correspondiente.
+
+  Propiedades:
+  - `property`: La propiedad sobre la que el usuario está mostrando interés, pasada como prop al componente.
+
+  Este componente facilita la recolección de información de contacto para seguir con el proceso de venta o alquiler. -->
+
 <template>
   <div>
     <md-dialog :md-active.sync="showDialog">
@@ -9,24 +22,16 @@
         <md-tabs md-dynamic-height>
           <md-tab md-label="Datos de contacto:">
             <div class="md-layout md-gutter md-alignment-center">
-              <div
-                class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-              >
+              <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100">
                 <md-field>
                   <label>Nombre(s):</label>
                   <md-input v-model="name" type="text" md-autogrow></md-input>
                 </md-field>
               </div>
-              <div
-                class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-              >
+              <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100">
                 <md-field>
                   <label>Apellido(s):</label>
-                  <md-input
-                    v-model="last_name"
-                    type="text"
-                    md-autogrow
-                  ></md-input>
+                  <md-input v-model="last_name" type="text" md-autogrow></md-input>
                 </md-field>
               </div>
             </div>
@@ -52,27 +57,17 @@
         </md-tabs>
 
         <md-dialog-actions>
-          <md-button
-            style="background-color: #ff0000; color: black"
-            @click="showDialog = false"
-          >
+          <md-button style="background-color: #ff0000; color: black" @click="showDialog = false">
             Cancelar
           </md-button>
-          <md-button
-            type="submit"
-            style="background-color: #ffb734; color: black"
-          >
+          <md-button type="submit" style="background-color: #ffb734; color: black">
             Enviar
           </md-button>
         </md-dialog-actions>
       </form>
     </md-dialog>
 
-    <md-button
-      style="background-color: #ffb734; color: black"
-      @click="showDialog = true"
-      >Me Interesa</md-button
-    >
+    <md-button style="background-color: #ffb734; color: black" @click="showDialog = true">Me Interesa</md-button>
   </div>
 </template>
 

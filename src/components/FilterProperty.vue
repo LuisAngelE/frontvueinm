@@ -1,39 +1,36 @@
+<!-- 
+  Componente para filtrar y mostrar propiedades en un mapa, con opciones para buscar por categoría, tipo de operación, nombre, estado y municipio.
+
+  Funcionalidad:
+  - Muestra un formulario con filtros para buscar propiedades según varios criterios.
+  - Al realizar una búsqueda, se consultan las propiedades y se muestran en el mapa y en una lista.
+  - Se gestionan estados de carga, errores y resultados sin coincidencias.
+
+  Propiedades:
+  - `selected_category`, `selected_service`, `selected_state`, `selected_municipality`, y `searchTerm` son las opciones seleccionadas para la búsqueda.
+
+  Este componente facilita la búsqueda y filtrado de propiedades en el sitio.
+-->
+
 <template>
   <div>
-    <link
-      rel="stylesheet"
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"
-    />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css" />
     <div class="md-layout md-gutter">
       <div class="col-md-6" style="padding-left: 1.1%">
-        <div
-          class="md-layout-item lg-layout-item"
-          v-if="vistaActual === 'vista1'"
-        >
+        <div class="md-layout-item lg-layout-item" v-if="vistaActual === 'vista1'">
           <div id="search">
-            <input
-              type="search"
-              id="place_input"
-              placeholder="Buscar por Dirección"
-              action="search?q="
-            />
+            <input type="search" id="place_input" placeholder="Buscar por Dirección" action="search?q=" />
           </div>
           <MapComponent :info="infoprops" />
 
           <div class="md-layout md-gutter">
-            <div
-              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-            >
+            <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100">
               <md-field>
                 <label>Tipo de operación:</label>
                 <md-select v-model="selected_service" multiple>
                   <b style="margin-left: 30px">Tipo de operación:</b>
                   <hr />
-                  <md-option
-                    v-for="service in services"
-                    :value="service.name"
-                    :key="service.name"
-                  >
+                  <md-option v-for="service in services" :value="service.name" :key="service.name">
                     <span>
                       {{ service.name }}
                     </span>
@@ -41,19 +38,13 @@
                 </md-select>
               </md-field>
             </div>
-            <div
-              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-            >
+            <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100">
               <md-field>
                 <label>Categorias:</label>
                 <md-select v-model="selected_category" multiple>
                   <b style="margin-left: 30px">Categorias:</b>
                   <hr />
-                  <md-option
-                    v-for="category in categories"
-                    :value="category.name"
-                    :key="category.name"
-                  >
+                  <md-option v-for="category in categories" :value="category.name" :key="category.name">
                     <span>
                       {{ category.name }}
                     </span>
@@ -61,32 +52,19 @@
                 </md-select>
               </md-field>
             </div>
-            <div
-              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-            >
+            <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100">
               <md-field>
                 <label>Nombre o Dirección.</label>
-                <md-textarea
-                  type="text"
-                  v-model="searchTerm"
-                  md-autogrow
-                  @input="search"
-                ></md-textarea>
+                <md-textarea type="text" v-model="searchTerm" md-autogrow @input="search"></md-textarea>
               </md-field>
             </div>
-            <div
-              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-            >
+            <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100">
               <md-field>
                 <label>Estado:</label>
                 <md-select v-model="selected_state">
                   <b style="margin-left: 30px">Estado:</b>
                   <hr />
-                  <md-option
-                    v-for="state in states"
-                    :value="state.id"
-                    :key="state.id"
-                  >
+                  <md-option v-for="state in states" :value="state.id" :key="state.id">
                     <span>
                       {{ state.name }}
                     </span>
@@ -94,20 +72,13 @@
                 </md-select>
               </md-field>
             </div>
-            <div
-              class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100"
-              v-if="selected_state"
-            >
+            <div class="md-layout-item md-medium-size-33 md-small-size-50 md-xsmall-size-100" v-if="selected_state">
               <md-field>
                 <label>Municipio:</label>
                 <md-select v-model="selected_municipality">
                   <b style="margin-left: 30px">Municipio:</b>
                   <hr />
-                  <md-option
-                    v-for="municipality in municipalities"
-                    :value="municipality.id"
-                    :key="municipality.id"
-                  >
+                  <md-option v-for="municipality in municipalities" :value="municipality.id" :key="municipality.id">
                     <span>
                       {{ municipality.name }}
                     </span>
@@ -122,41 +93,22 @@
 
       <div class="col-md-6">
         <div class="md-layout-item lg-layout-item">
-          <div
-            v-if="!errored && loading"
-            class="alert alert-warning align-text-center container text-center"
-          >
+          <div v-if="!errored && loading" class="alert alert-warning align-text-center container text-center">
             <strong>Cargando Información...</strong>
           </div>
-          <div
-            v-if="errored"
-            class="alert alert-danger align-items-center container text-center"
-          >
-            <strong
-              >No es posible obtener la información en este momento, por favor
-              recargue nuevamente o intente más tarde.</strong
-            >
+          <div v-if="errored" class="alert alert-danger align-items-center container text-center">
+            <strong>No es posible obtener la información en este momento, por favor
+              recargue nuevamente o intente más tarde.</strong>
           </div>
-          <div
-            v-if="!loading && !errored && !success"
-            class="alert alert-info align-text-center container text-center"
-          >
+          <div v-if="!loading && !errored && !success" class="alert alert-info align-text-center container text-center">
             <strong>No hay resultados para la búsqueda actual.</strong>
           </div>
 
-          <ListProperties
-            :theprop="searchResults"
-            @openNewView="abrirNuevaVista"
-            v-if="vistaActual === 'vista1'"
-          />
+          <ListProperties :theprop="searchResults" @openNewView="abrirNuevaVista" v-if="vistaActual === 'vista1'" />
         </div>
       </div>
     </div>
-    <ViewComponent
-      :property="prop"
-      @regresarVista1="regresarVista1"
-      v-if="vistaActual === 'vista2'"
-    />
+    <ViewComponent :property="prop" @regresarVista1="regresarVista1" v-if="vistaActual === 'vista2'" />
   </div>
 </template>
 
