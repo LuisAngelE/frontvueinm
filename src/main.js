@@ -5,13 +5,13 @@ import App from "./App.vue";
 import axios from "axios";
 Vue.prototype.$http = axios.create({
   // Produccion
-  baseURL: "https://api.yocomparto.com.mx/api",
+  //baseURL: "https://api.yocomparto.com.mx/api",
 
   // Test
   //baseURL: "https://testapi.yocomparto.com.mx/api",
 
   // Local
-  //baseURL: "http://127.0.0.1:8000/api",
+  baseURL: "http://127.0.0.1:8000/api",
 });
 
 // Integración de SweetAlert2 para mostrar alertas
